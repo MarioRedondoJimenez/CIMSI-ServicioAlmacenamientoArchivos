@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+*.pem
+*.key
+id_rsa*
+*kubeconfig*
+*.retry
+.DS_Store
+Thumbs.db
