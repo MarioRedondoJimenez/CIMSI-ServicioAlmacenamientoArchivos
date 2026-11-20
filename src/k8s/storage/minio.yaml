@@ -1,4 +1,5 @@
-# MinIO en modo distribuido: 4 pods, uno en cada nodo 1-4, cada uno con su disco.
+# MinIO en modo distribuido: 4 pods, uno en cada nodo 1-4, cada uno con su disco /mnt/data/minio
+# (PersistentVolumes en k8s/storage/minio-pv.yaml).
 # Con erasure coding sobre 4 discos, el almacenamiento sigue operativo si cae un nodo.
 #
 # Service "minio-hl" (headless): da a cada pod un nombre DNS estable
@@ -22,12 +23,12 @@ spec:
       port: 9000
       targetPort: api
 ---
-# Service "minio": punto de acceso para la API (reparte entre los 4 pods).
-#   http://minio.storage.svc.cluster.local:9000
+# Service "minio-svc": punto de acceso para la API (reparte entre los 4 pods).
+#   DNS interno (CONTRATO.md): minio-svc.storage.svc.cluster.local:9000
 apiVersion: v1
 kind: Service
 metadata:
-  name: minio
+  name: minio-svc
   namespace: storage
   labels:
     app.kubernetes.io/name: minio
@@ -64,14 +65,8 @@ spec:
         app.kubernetes.io/name: minio
         app.kubernetes.io/part-of: file-storage-service
     spec:
+      # El nodo de cada pod lo fija su PersistentVolume (uno por nodo 1-4, ver minio-pv.yaml).
       affinity:
-        nodeAffinity:
-          requiredDuringSchedulingIgnoredDuringExecution:
-            nodeSelectorTerms:
-              - matchExpressions:
-                  - key: nodo
-                    operator: In
-                    values: ["1", "2", "3", "4"]
         # Nunca dos pods de MinIO en el mismo nodo: perder un nodo = perder un solo disco.
         podAntiAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
@@ -123,7 +118,7 @@ spec:
         name: data
       spec:
         accessModes: ["ReadWriteOnce"]
-        storageClassName: local-path
+        storageClassName: minio-local
         resources:
           requests:
             storage: 20Gi

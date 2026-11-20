@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
+from prometheus_fastapi_instrumentator import Instrumentator
 
 from app.api.dependencies import get_storage
 from app.api.routes import files
@@ -47,6 +48,12 @@ def create_app() -> FastAPI:
         return {"status": "ok"}
 
     app.include_router(files.router)
+
+    # GET /metrics: métricas en formato Prometheus (peticiones, latencias, códigos de respuesta...).
+    # Endpoint obligatorio según CONTRATO.md; lo recoge Prometheus (k8s/core/api-servicemonitor.yaml).
+    Instrumentator(excluded_handlers=["/metrics", "/health"]).instrument(app).expose(
+        app, endpoint="/metrics", include_in_schema=False, tags=["metrics"]
+    )
     return app
 
 

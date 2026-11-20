@@ -9,7 +9,7 @@ metadata:
     app.kubernetes.io/part-of: file-storage-service
 data:
   # MinIO dentro del clúster (namespace "storage")
-  S3_ENDPOINT_URL: http://minio.storage.svc.cluster.local:9000
+  S3_ENDPOINT_URL: http://minio-svc.storage.svc.cluster.local:9000
   S3_BUCKET: files
   S3_REGION: us-east-1
   S3_AUTO_CREATE_BUCKET: "true"

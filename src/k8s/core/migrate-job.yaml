@@ -24,25 +24,22 @@ spec:
       # Si la imagen está en un registro privado, descomenta y crea el Secret "ghcr" (ver README).
       # imagePullSecrets:
       #   - name: ghcr
-      affinity:
-        nodeAffinity:
-          requiredDuringSchedulingIgnoredDuringExecution:
-            nodeSelectorTerms:
-              - matchExpressions:
-                  - key: nodo
-                    operator: In
-                    values: ["1", "2", "3", "4"]
+      nodeSelector:
+        role/app: "true"
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
       containers:
         - name: migrate
-          image: ghcr.io/jvalenzal/file-storage-service:1.0.0
+          image: ghcr.io/jvalenzal/cimsi-api:latest
+          imagePullPolicy: Always   # con la etiqueta latest, descarga siempre la última versión
           envFrom:
             - configMapRef:
                 name: api-config
             - secretRef:
                 name: api-secret
+            - secretRef:
+                name: s3-credentials
           # Espera a que MySQL acepte conexiones (hasta ~2 min) y migra.
           command:
             - sh

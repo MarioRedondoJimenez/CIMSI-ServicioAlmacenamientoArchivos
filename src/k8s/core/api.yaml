@@ -1,4 +1,5 @@
-# API FastAPI: 4 réplicas repartidas entre los nodos 1-4 (una por nodo cuando es posible).
+# API FastAPI: 3 réplicas en los nodos con role/app=true (nodos 2-4), una por nodo cuando es posible.
+# Se publica fuera del clúster en el NodePort 30080 de cada nodo; HAProxy (nodos edge) reparte ahí.
 apiVersion: v1
 kind: Service
 metadata:
@@ -8,13 +9,16 @@ metadata:
     app.kubernetes.io/name: file-storage-api
     app.kubernetes.io/part-of: file-storage-service
 spec:
-  # Reparte las peticiones entre las réplicas listas. DNS: file-storage-api.core.svc.cluster.local
+  # Reparte las peticiones entre las réplicas listas. DNS: file-storage-api.core.svc.cluster.local:8000
+  # Desde fuera (CONTRATO.md): http://<IP de cualquier nodo>:30080
+  type: NodePort
   selector:
     app.kubernetes.io/name: file-storage-api
   ports:
     - name: http
-      port: 80
+      port: 8000
       targetPort: http
+      nodePort: 30080
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -25,7 +29,7 @@ metadata:
     app.kubernetes.io/name: file-storage-api
     app.kubernetes.io/part-of: file-storage-service
 spec:
-  replicas: 4
+  replicas: 3
   selector:
     matchLabels:
       app.kubernetes.io/name: file-storage-api
@@ -43,14 +47,8 @@ spec:
       # Si la imagen está en un registro privado, descomenta y crea el Secret "ghcr" (ver README).
       # imagePullSecrets:
       #   - name: ghcr
-      affinity:
-        nodeAffinity:
-          requiredDuringSchedulingIgnoredDuringExecution:
-            nodeSelectorTerms:
-              - matchExpressions:
-                  - key: nodo
-                    operator: In
-                    values: ["1", "2", "3", "4"]
+      nodeSelector:
+        role/app: "true"
       # Reparte las réplicas entre nodos; si uno cae, se reubican en los demás.
       topologySpreadConstraints:
         - maxSkew: 1
@@ -64,7 +62,8 @@ spec:
         runAsUser: 1000
       containers:
         - name: api
-          image: ghcr.io/jvalenzal/file-storage-service:1.0.0
+          image: ghcr.io/jvalenzal/cimsi-api:latest
+          imagePullPolicy: Always   # con la etiqueta latest, descarga siempre la última versión
           # Un proceso por pod: en Kubernetes se escala con réplicas, no con workers.
           command:
             - uvicorn
@@ -78,6 +77,8 @@ spec:
                 name: api-config
             - secretRef:
                 name: api-secret
+            - secretRef:
+                name: s3-credentials
           ports:
             - name: http
               containerPort: 8000

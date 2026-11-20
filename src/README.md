@@ -15,6 +15,7 @@ metadatos en MySQL.
 | GET    | `/files/{file_id}/verify`    | Recalcular SHA-256 y compararlo con el registrado | 200 |
 | DELETE | `/files/{file_id}`           | Eliminar contenido y metadatos              | 204 |
 | GET    | `/health`                    | Comprobación de vida                        | 200 |
+| GET    | `/metrics`                   | Métricas en formato Prometheus              | 200 |
 
 Documentación interactiva: `http://localhost:8000/docs` (Swagger UI).
 
@@ -87,39 +88,65 @@ Parar: `docker compose down` (añade `-v` para borrar también los datos).
 
 ## Despliegue en Kubernetes (k3s)
 
-`k8s/` contiene los manifiestos para el clúster k3s de 5 nodos: el nodo 5 (máster) aloja la
-monitorización y los nodos 1–4 la aplicación. El reparto se hace con la etiqueta `nodo=1..5`
-de cada nodo y los namespaces `core`, `storage` y `monitoring`.
+`k8s/` contiene los manifiestos para el clúster k3s de 5 nodos. Los nombres, puertos, discos y
+etiquetas siguen el [contrato técnico](../CONTRATO.md) del equipo:
+
+| Recurso | Valor |
+|---------|-------|
+| Etiquetas de nodos | `role/edge=true` (1, 4), `role/db=true` (2, 3), `role/app=true` (2, 3, 4) |
+| Discos | MinIO: `/mnt/data/minio` (nodos 1–4). MySQL: `/mnt/data/mysql` (nodos 2–3) |
+| DNS de MySQL | `mysql-svc.core.svc.cluster.local:3306` |
+| DNS de MinIO | `minio-svc.storage.svc.cluster.local:9000` |
+| Credenciales S3 | Secret `s3-credentials` en el namespace `core` |
+| Imagen | `ghcr.io/jvalenzal/cimsi-api:latest` |
+| Entrada de la API | `NodePort 30080` → puerto `8000` del contenedor, detrás de HAProxy |
+| Endpoints | `GET /health`, `POST /files`, `GET /files/{id}`, `GET /metrics` |
 
 ```
 k8s/
-├── storage/                 # namespace "storage"
-│   ├── mysql-secret.yaml    # PLANTILLA de credenciales de MySQL
-│   ├── mysql.yaml           # StatefulSet (1 réplica) + Service "mysql" + volumen
-│   ├── minio-secret.yaml    # PLANTILLA de credenciales de MinIO
-│   └── minio.yaml           # StatefulSet distribuido (4 réplicas, una por nodo) + Services
-├── core/                    # namespace "core"
-│   ├── api-config.yaml      # ConfigMap: bucket, URL de MinIO, reglas de validación
-│   ├── api-secret.yaml      # PLANTILLA: DATABASE_URL y claves S3
-│   ├── migrate-job.yaml     # Job: alembic upgrade head
-│   ├── api.yaml             # Deployment (4 réplicas) + Service
-│   └── ingress.yaml         # entrada HTTP desde fuera del clúster
-├── ingress/
-│   └── traefik-values.yaml  # valores de Helm de Traefik (balanceador de entrada)
+├── core/                       # namespace "core"
+│   ├── mysql-pv.yaml           # StorageClass + PV en /mnt/data/mysql (nodos 2 y 3)
+│   ├── mysql-secret.yaml       # PLANTILLA de credenciales de MySQL
+│   ├── mysql.yaml              # StatefulSet (1 réplica) + Service "mysql-svc"
+│   ├── api-config.yaml         # ConfigMap: bucket, URL de MinIO, reglas de validación
+│   ├── api-secret.yaml         # PLANTILLA: DATABASE_URL
+│   ├── migrate-job.yaml        # Job: alembic upgrade head
+│   ├── api.yaml                # Deployment (3 réplicas) + Service NodePort 30080
+│   └── api-servicemonitor.yaml # Prometheus recoge /metrics de la API
+├── storage/                    # namespace "storage"
+│   ├── minio-pv.yaml           # StorageClass + PV en /mnt/data/minio (nodos 1-4)
+│   ├── minio-secret.yaml       # PLANTILLA de credenciales de MinIO
+│   ├── minio.yaml              # StatefulSet distribuido (4 réplicas, una por nodo) + Services
+│   └── s3-credentials.yaml     # PLANTILLA del Secret s3-credentials (namespace "core")
 └── monitoring/
-    └── values.yaml          # valores de Helm de Prometheus + Grafana (nodo 5)
+    └── values.yaml             # valores de Helm de Prometheus + Grafana (nodo 5)
 ```
 
 | Componente | Dónde se ejecuta | Cómo se llega a él |
 |------------|------------------|--------------------|
-| MySQL | 1 pod en uno de los nodos 1–4 | `mysql.storage.svc.cluster.local:3306` |
-| MinIO | 4 pods, uno en cada nodo 1–4 | `minio.storage.svc.cluster.local:9000` |
-| API | 4 pods repartidos en los nodos 1–4 | `file-storage-api.core.svc.cluster.local` |
-| Traefik | 2 pods en nodos 1–4 distintos | Puerto 80 de las IP de los nodos |
-| Prometheus, Grafana, Alertmanager | Nodo 5 | Grafana: `http://<IP del nodo 5>:30300` |
+| MySQL | 1 pod en el nodo 2 o 3 (`role/db`) | `mysql-svc.core.svc.cluster.local:3306` |
+| MinIO | 4 pods, uno en cada nodo 1–4 | `minio-svc.storage.svc.cluster.local:9000` |
+| API | 3 pods en los nodos 2–4 (`role/app`) | `http://<IP de un nodo>:30080` |
+| HAProxy | Nodos 1 y 4 (`role/edge`), fuera de k3s | Reparte entre los `:30080` de los nodos |
+| Prometheus, Grafana, Alertmanager | Nodo 5 | Ver la tarjeta de la Pareja 4 |
 
 Todos los comandos se lanzan desde un equipo con `kubectl` y `helm`, usando el kubeconfig del
 clúster (`export KUBECONFIG=k3s-cluster.yaml`).
+
+### 0. Requisitos previos (Pareja 1)
+
+Etiquetas de los nodos:
+
+```bash
+kubectl label node tgcimsi26t06-nodo1 role/edge=true
+kubectl label node tgcimsi26t06-nodo4 role/edge=true role/app=true
+kubectl label node tgcimsi26t06-nodo2 role/db=true role/app=true
+kubectl label node tgcimsi26t06-nodo3 role/db=true role/app=true
+kubectl get nodes -L role/edge,role/db,role/app
+```
+
+Discos montados: `/mnt/data/minio` en los nodos 1–4 y `/mnt/data/mysql` en los nodos 2 y 3.
+Los PV son de tipo `local`: si el directorio no existe en el nodo, el pod no arranca.
 
 ### 1. Publicar la imagen de la API
 
@@ -128,11 +155,11 @@ en minúsculas):
 
 ```bash
 docker login ghcr.io -u <usuario de GitHub>        # con un token con permiso write:packages
-docker build --platform linux/amd64 -t ghcr.io/jvalenzal/file-storage-service:1.0.0 .
-docker push ghcr.io/jvalenzal/file-storage-service:1.0.0
+docker build --platform linux/amd64 -t ghcr.io/jvalenzal/cimsi-api:latest .
+docker push ghcr.io/jvalenzal/cimsi-api:latest
 ```
 
-Si usas otro nombre o versión, cámbialo en `k8s/core/api.yaml` y `k8s/core/migrate-job.yaml`.
+Si usas otro nombre, cámbialo en `k8s/core/api.yaml` y `k8s/core/migrate-job.yaml`.
 Si el paquete es privado, crea el Secret de acceso y descomenta `imagePullSecrets` en esos dos
 archivos:
 
@@ -143,12 +170,12 @@ kubectl create secret docker-registry ghcr -n core \
 
 ### 2. Crear los Secrets
 
-Los `*-secret.yaml` del repositorio son **plantillas** con claves de ejemplo: no pongas en ellos
-las claves reales. Crea los Secrets directamente con `kubectl` (las credenciales deben coincidir
-entre los tres):
+Los Secrets del repositorio (`*-secret.yaml` y `s3-credentials.yaml`) son **plantillas** con
+claves de ejemplo: no pongas en ellos las claves reales. Créalos con `kubectl`. Las credenciales
+deben coincidir entre ellos:
 
 ```bash
-kubectl create secret generic mysql-secret -n storage \
+kubectl create secret generic mysql-secret -n core \
   --from-literal=MYSQL_ROOT_PASSWORD='<clave de root>' \
   --from-literal=MYSQL_DATABASE=files \
   --from-literal=MYSQL_USER=files \
@@ -158,10 +185,13 @@ kubectl create secret generic minio-secret -n storage \
   --from-literal=MINIO_ROOT_USER='<usuario>' \
   --from-literal=MINIO_ROOT_PASSWORD='<clave de 8+ caracteres>'
 
-kubectl create secret generic api-secret -n core \
-  --from-literal=DATABASE_URL='mysql+pymysql://files:<clave>@mysql.storage.svc.cluster.local:3306/files?charset=utf8mb4' \
+# Pareja 3: credenciales S3 para la API (namespace "core")
+kubectl create secret generic s3-credentials -n core \
   --from-literal=S3_ACCESS_KEY='<usuario de MinIO>' \
   --from-literal=S3_SECRET_KEY='<clave de MinIO>'
+
+kubectl create secret generic api-secret -n core \
+  --from-literal=DATABASE_URL='mysql+pymysql://files:<clave>@mysql-svc.core.svc.cluster.local:3306/files?charset=utf8mb4'
 ```
 
 > No ejecutes `kubectl apply -f k8s/storage/` ni `-f k8s/core/` sobre la carpeta entera: aplicaría
@@ -171,12 +201,14 @@ kubectl create secret generic api-secret -n core \
 ### 3. Desplegar MySQL y MinIO
 
 ```bash
-kubectl apply -f k8s/storage/mysql.yaml -f k8s/storage/minio.yaml
-kubectl rollout status statefulset/mysql -n storage
+kubectl apply -f k8s/core/mysql-pv.yaml -f k8s/core/mysql.yaml
+kubectl apply -f k8s/storage/minio-pv.yaml -f k8s/storage/minio.yaml
+kubectl rollout status statefulset/mysql -n core
 kubectl rollout status statefulset/minio -n storage
 ```
 
-MinIO necesita los 4 nodos de aplicación disponibles para arrancar por primera vez.
+MinIO necesita los 4 nodos disponibles para arrancar por primera vez. El bucket (`files`) lo
+crea la API al arrancar (`S3_AUTO_CREATE_BUCKET=true`).
 
 ### 4. Aplicar las migraciones
 
@@ -194,55 +226,51 @@ kubectl apply -f k8s/core/api.yaml
 kubectl rollout status deployment/file-storage-api -n core
 ```
 
-### 6. Instalar Traefik y publicar la API
+La API queda en el `NodePort 30080` de cualquier nodo, por ejemplo
+`http://192.168.120.145:30080/docs`. HAProxy (Pareja 1) publica la entrada y reparte entre los
+nodos. Para permitir subidas grandes (`MAX_UPLOAD_SIZE` = 100 MiB), sus `timeout client` y
+`timeout server` deben ser de varios minutos.
 
-k3s se instaló con `--disable traefik`, así que Traefik se instala con Helm:
-
-```bash
-helm repo add traefik https://traefik.github.io/charts
-helm upgrade --install traefik traefik/traefik -n core -f k8s/ingress/traefik-values.yaml
-kubectl apply -f k8s/core/ingress.yaml
-```
-
-La API queda disponible en el puerto 80 de cualquier nodo, por ejemplo
-`http://192.168.120.141/docs`. El ServiceLB de k3s publica ese puerto en las IP de los nodos.
-
-### 7. Instalar la monitorización
+### 6. Monitorización
 
 ```bash
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
 kubectl create secret generic grafana-admin -n monitoring \
   --from-literal=admin-user=admin --from-literal=admin-password='<clave>'
-helm upgrade --install monitoring prometheus-community/kube-prometheus-stack \
+helm upgrade --install monitor prometheus-community/kube-prometheus-stack \
   -n monitoring -f k8s/monitoring/values.yaml
 ```
 
-Grafana queda en `http://<IP del nodo 5>:30300`; por Tailscale, `http://100.97.131.86:30300`.
-Prometheus recoge CPU, memoria, disco y el estado de los pods de todos los nodos. Para métricas
-propias de la API (peticiones, latencias, errores) habría que añadirle un endpoint `/metrics`.
+Con la monitorización ya instalada, se añaden las métricas propias de la API (peticiones,
+latencias y códigos de respuesta de `GET /metrics`):
+
+```bash
+kubectl apply -f k8s/core/api-servicemonitor.yaml
+```
 
 ### Comprobación
 
 ```bash
 kubectl get pods -A -o wide        # qué pod está en qué nodo
-curl http://192.168.120.141/health
+curl http://192.168.120.145:30080/health
+curl http://192.168.120.145:30080/metrics
 ```
 
 ### Actualizar la API
 
-1. Publica la imagen con una versión nueva (`:1.0.1`) y cámbiala en `api.yaml` y `migrate-job.yaml`.
+1. Publica la imagen de nuevo (`docker build` y `docker push` del paso 1).
 2. Si la versión incluye migraciones, repite el paso 4 borrando antes el Job anterior:
    `kubectl delete job migrate -n core --ignore-not-found`.
-3. `kubectl apply -f k8s/core/api.yaml`. El Deployment reemplaza las réplicas de una en una,
-   sin cortar el servicio.
+3. `kubectl rollout restart deployment/file-storage-api -n core`. Con `imagePullPolicy: Always`
+   cada réplica descarga la última `latest`, y se reemplazan de una en una sin cortar el servicio.
 
 ### Limitaciones de esta primera versión
 
 - **MySQL tiene una sola réplica.** Si cae su nodo, la API devuelve 503 hasta que vuelva. Para
   alta disponibilidad hace falta un operador (p. ej. MySQL Operator o Percona); no basta con
-  subir `replicas`.
-- **Volúmenes `local-path`.** Los datos están en el disco del nodo donde se creó cada pod, y ese
-  pod queda atado a ese nodo. Longhorn replicaría los volúmenes entre nodos.
+  subir `replicas`. El segundo PV de MySQL (nodo 3 o 2) queda de reserva.
+- **Volúmenes `local`.** Los datos están en el disco de cada nodo y el pod que los usa queda atado
+  a ese nodo. Longhorn replicaría los volúmenes entre nodos.
 - **MinIO distribuido** tolera la caída de un nodo, pero sus pods no se reubican: el pod de ese
   nodo vuelve cuando el nodo vuelve.
 
@@ -297,9 +325,8 @@ app/
 alembic/                     # migraciones del esquema
 tests/
 k8s/                         # despliegue en Kubernetes (k3s)
-├── storage/                 # MySQL y MinIO
-├── core/                    # API, migraciones e Ingress
-├── ingress/                 # valores de Helm de Traefik
+├── core/                    # MySQL, API y migraciones
+├── storage/                 # MinIO y credenciales S3
 └── monitoring/              # valores de Helm de Prometheus + Grafana
 ```
 

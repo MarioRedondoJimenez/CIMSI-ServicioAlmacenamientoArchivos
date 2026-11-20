@@ -1,15 +1,16 @@
 # MySQL: metadatos de los archivos. Una sola réplica (ver README: alta disponibilidad).
-# Se ejecuta en uno de los nodos 1-4; su volumen local-path queda en el disco de ese nodo.
+# Se ejecuta en un nodo con role/db=true (nodos 2-3), sobre el disco /mnt/data/mysql de ese nodo
+# (PersistentVolumes en k8s/core/mysql-pv.yaml).
 apiVersion: v1
 kind: Service
 metadata:
-  name: mysql
-  namespace: storage
+  name: mysql-svc
+  namespace: core
   labels:
     app.kubernetes.io/name: mysql
     app.kubernetes.io/part-of: file-storage-service
 spec:
-  # DNS interno: mysql.storage.svc.cluster.local:3306
+  # DNS interno (CONTRATO.md): mysql-svc.core.svc.cluster.local:3306
   selector:
     app.kubernetes.io/name: mysql
   ports:
@@ -21,12 +22,12 @@ apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: mysql
-  namespace: storage
+  namespace: core
   labels:
     app.kubernetes.io/name: mysql
     app.kubernetes.io/part-of: file-storage-service
 spec:
-  serviceName: mysql
+  serviceName: mysql-svc
   replicas: 1
   selector:
     matchLabels:
@@ -37,14 +38,8 @@ spec:
         app.kubernetes.io/name: mysql
         app.kubernetes.io/part-of: file-storage-service
     spec:
-      affinity:
-        nodeAffinity:
-          requiredDuringSchedulingIgnoredDuringExecution:
-            nodeSelectorTerms:
-              - matchExpressions:
-                  - key: nodo
-                    operator: In
-                    values: ["1", "2", "3", "4"]
+      nodeSelector:
+        role/db: "true"
       terminationGracePeriodSeconds: 60
       containers:
         - name: mysql
@@ -89,7 +84,7 @@ spec:
         name: data
       spec:
         accessModes: ["ReadWriteOnce"]
-        storageClassName: local-path
+        storageClassName: mysql-local
         resources:
           requests:
-            storage: 5Gi
+            storage: 20Gi

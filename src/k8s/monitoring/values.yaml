@@ -4,7 +4,7 @@
 #   helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
 #   kubectl create secret generic grafana-admin -n monitoring \
 #     --from-literal=admin-user=admin --from-literal=admin-password='<clave>'
-#   helm upgrade --install monitoring prometheus-community/kube-prometheus-stack \
+#   helm upgrade --install monitor prometheus-community/kube-prometheus-stack \
 #     -n monitoring -f k8s/monitoring/values.yaml
 #
 # Grafana: http://<IP del nodo 5>:30300 (p. ej. por Tailscale: http://100.97.131.86:30300)
