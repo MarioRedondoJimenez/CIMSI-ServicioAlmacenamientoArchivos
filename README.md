@@ -4,7 +4,7 @@ Proyecto grupal (8 personas, 4 parejas) desplegado con IaC (Ansible + k3s + MinI
 
 ## Estructura del Repositorio
 
-- `api/` — Código fuente de la API REST (FastAPI) y su `Dockerfile`.
+- `src/` — Código fuente de la API REST (FastAPI), su `Dockerfile` y los manifiestos de k3s (`src/k8s/`).
 - `01-pareja1-infra/` — Aprovisionamiento base, discos, k3s, etiquetas de nodos y HAProxy.
 - `02-pareja2-core/` — Despliegue en k3s de MySQL y FastAPI.
 - `03-pareja3-storage/` — Clúster MinIO en k3s, buckets y credenciales S3.

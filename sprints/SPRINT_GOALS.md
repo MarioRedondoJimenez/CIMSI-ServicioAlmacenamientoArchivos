@@ -20,7 +20,7 @@
   * Formatear y montar los discos de 20 GB en `/mnt/data/minio` y `/mnt/data/mysql`.
   * Desplegar el clúster k3s y etiquetar cada nodo según su rol (`edge`, `db`, `app`, `storage`, `obs`).
 
-* **Pareja 2 — Core API y Base de Datos (`02-pareja2-core` y `api/`):**
+* **Pareja 2 — Core API y Base de Datos (`02-pareja2-core` y `src/`):**
   * Crear el esqueleto de la API en FastAPI (`/health`, `/files`, `/metrics`) y su `Dockerfile`.
   * Desplegar MySQL en k3s con su `PersistentVolume` y servicio interno `mysql-svc`.
   * Desplegar la API FastAPI en k3s expuesta a través de `NodePort 30080`.

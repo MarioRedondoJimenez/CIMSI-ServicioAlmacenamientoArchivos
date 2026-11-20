@@ -21,6 +21,6 @@ Hoja de ruta general dividida en **3 sprints semanales** (de jueves a jueves) pa
 | Pareja | Área / Directorio | Responsabilidad técnica a lo largo de los 3 sprints |
 | :--- | :--- | :--- |
 | **Pareja 1** | Infraestructura (`01-pareja1-infra`) | Automatización con Ansible, particionado/montaje de discos en `/mnt/data`, despliegue de k3s, nodo *edge*/Ingress, backups y pruebas de caída de nodos. |
-| **Pareja 2** | Core API y BD (`02-pareja2-core`, `api/`) | Desarrollo de API en FastAPI, despliegue de MySQL con persistencia, integración S3/MySQL, validación de errores y optimización de streaming. |
+| **Pareja 2** | Core API y BD (`02-pareja2-core`, `src/`) | Desarrollo de API en FastAPI, despliegue de MySQL con persistencia, integración S3/MySQL, validación de errores y optimización de streaming. |
 | **Pareja 3** | Almacenamiento (`03-pareja3-storage`) | Despliegue de MinIO sobre `/mnt/data/minio`, exposición de `minio-svc`, gestión de buckets, credenciales (`Secret`), cuotas y tolerancia a fallos. |
 | **Pareja 4** | Observabilidad y QA (`04-pareja4-observability`) | Despliegue de Prometheus y Grafana en Nodo 5, scraping de métricas, dashboards, alertas y ejecución de baterías de pruebas de carga (k6 / Locust). |

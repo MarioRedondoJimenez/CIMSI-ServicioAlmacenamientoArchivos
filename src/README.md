@@ -291,21 +291,6 @@ uvicorn app.main:app --reload
 Al arrancar, la aplicación crea el bucket si no existe (`S3_AUTO_CREATE_BUCKET=true`).
 La consola de MinIO queda en `http://localhost:9001`.
 
-## Pruebas
-
-```bash
-pytest
-```
-
-No necesitan servicios externos: los metadatos usan SQLite en memoria y el almacenamiento usa
-el módulo `S3Storage` real contra un S3 simulado con [moto](https://github.com/getmoto/moto).
-Cubren los criterios de aceptación y los casos de error (404, 413, 415, caídas de base de
-datos o de almacenamiento y limpieza de huérfanos).
-
-> En Windows, si el proyecto está en una ruta muy larga, `pip`/`moto` pueden fallar al cargar
-> la DLL de `cryptography` ("nombre de archivo demasiado largo"). Crea el entorno virtual en
-> una ruta más corta o activa las rutas largas de Windows.
-
 ## Estructura
 
 ```
@@ -323,7 +308,6 @@ app/
 │   └── models.py
 └── schemas/file.py          # modelos Pydantic
 alembic/                     # migraciones del esquema
-tests/
 k8s/                         # despliegue en Kubernetes (k3s)
 ├── core/                    # MySQL, API y migraciones
 ├── storage/                 # MinIO y credenciales S3
