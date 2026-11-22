@@ -9,8 +9,3 @@ cryptography==44.0.0  # autenticación caching_sha2_password de MySQL 8
 alembic==1.14.0
 boto3==1.35.90
 prometheus-fastapi-instrumentator==7.1.0  # GET /metrics
-
-# Pruebas
-pytest==8.3.4
-httpx==0.28.1
-moto[s3]==5.0.26
