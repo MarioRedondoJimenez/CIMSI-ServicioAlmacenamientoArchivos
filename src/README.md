@@ -93,7 +93,7 @@ etiquetas siguen el [contrato técnico](../CONTRATO.md) del equipo:
 
 | Recurso | Valor |
 |---------|-------|
-| Etiquetas de nodos | `role/edge=true` (1, 4), `role/db=true` (2, 3), `role/app=true` (2, 3, 4) |
+| Etiquetas de nodos | `role/edge=true` (1, 4), `role/db=true` (2, 3), `role/app=true` (2, 3, 4), `role/storage=true` (1, 2, 3, 4), `role/obs=true` (5) |
 | Discos | MinIO: `/mnt/data/minio` (nodos 1–4). MySQL: `/mnt/data/mysql` (nodos 2–3) |
 | DNS de MySQL | `mysql-svc.core.svc.cluster.local:3306` |
 | DNS de MinIO | `minio-svc.storage.svc.cluster.local:9000` |
@@ -125,10 +125,10 @@ k8s/
 | Componente | Dónde se ejecuta | Cómo se llega a él |
 |------------|------------------|--------------------|
 | MySQL | 1 pod en el nodo 2 o 3 (`role/db`) | `mysql-svc.core.svc.cluster.local:3306` |
-| MinIO | 4 pods, uno en cada nodo 1–4 | `minio-svc.storage.svc.cluster.local:9000` |
+| MinIO | 4 pods, uno en cada nodo 1–4 (`role/storage`) | `minio-svc.storage.svc.cluster.local:9000` |
 | API | 3 pods en los nodos 2–4 (`role/app`) | `http://<IP de un nodo>:30080` |
-| HAProxy | Nodos 1 y 4 (`role/edge`), fuera de k3s | Reparte entre los `:30080` de los nodos |
-| Prometheus, Grafana, Alertmanager | Nodo 5 | Ver la tarjeta de la Pareja 4 |
+| HAProxy (*load balancer*) | Nodos 1 y 4 (`role/edge`), fuera de k3s | Reparte entre los `:30080` de los nodos |
+| Prometheus, Grafana, Alertmanager | Nodo 5 (`role/obs`) | Ver la tarjeta de la Pareja 4 |
 
 Todos los comandos se lanzan desde un equipo con `kubectl` y `helm`, usando el kubeconfig del
 clúster (`export KUBECONFIG=k3s-cluster.yaml`).
@@ -138,12 +138,16 @@ clúster (`export KUBECONFIG=k3s-cluster.yaml`).
 Etiquetas de los nodos:
 
 ```bash
-kubectl label node tgcimsi26t06-nodo1 role/edge=true
-kubectl label node tgcimsi26t06-nodo4 role/edge=true role/app=true
-kubectl label node tgcimsi26t06-nodo2 role/db=true role/app=true
-kubectl label node tgcimsi26t06-nodo3 role/db=true role/app=true
-kubectl get nodes -L role/edge,role/db,role/app
+kubectl label node tgcimsi26t06-nodo1 role/edge=true role/storage=true
+kubectl label node tgcimsi26t06-nodo2 role/db=true role/app=true role/storage=true
+kubectl label node tgcimsi26t06-nodo3 role/db=true role/app=true role/storage=true
+kubectl label node tgcimsi26t06-nodo4 role/edge=true role/app=true role/storage=true
+kubectl label node tgcimsi26t06-nodo5 role/obs=true
+kubectl get nodes -L role/edge,role/db,role/app,role/storage,role/obs
 ```
+
+Los manifiestos sólo seleccionan nodo por `role/db` y `role/app`. Las demás etiquetas identifican
+el rol del nodo: MinIO se coloca según sus volúmenes y la monitorización con `nodo=5`.
 
 Discos montados: `/mnt/data/minio` en los nodos 1–4 y `/mnt/data/mysql` en los nodos 2 y 3.
 Los PV son de tipo `local`: si el directorio no existe en el nodo, el pod no arranca.

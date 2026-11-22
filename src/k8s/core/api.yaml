@@ -1,5 +1,5 @@
 # API FastAPI: 3 réplicas en los nodos con role/app=true (nodos 2-4), una por nodo cuando es posible.
-# Se publica fuera del clúster en el NodePort 30080 de cada nodo; HAProxy (nodos edge) reparte ahí.
+# Se publica fuera del clúster en el NodePort 30080 de cada nodo; el load balancer HAProxy reparte ahí.
 apiVersion: v1
 kind: Service
 metadata:
