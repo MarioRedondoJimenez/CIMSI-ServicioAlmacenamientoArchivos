@@ -137,4 +137,4 @@ nodo3 | CHANGED | rc=0 >>
 
 ## Tarea 4. Documentación
 
-Para esta última tarea hemos creado un archivo llamado [documentación_nodos_namespaces_etiquetas_y_rutas.md](docs/documentación_nodos_namespaces_etiquetas_y_rutas.md) en el que esta toda la información.
+Para esta última tarea hemos creado un archivo llamado [documentación_nodos_namespaces_etiquetas_y_rutas.md](../../../docs/documentación_nodos_namespaces_etiquetas_y_rutas.md) en el que esta toda la información.
