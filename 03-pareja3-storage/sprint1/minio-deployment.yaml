@@ -53,3 +53,22 @@ spec:
       - name: storage
         persistentVolumeClaim:
           claimName: minio-pvc    # ...va al disco del PVC (subtarea 1)
+---
+apiVersion: v1
+kind: Service                     # Subtarea 3: "teléfono fijo" de MinIO
+metadata:
+  name: minio-svc
+  namespace: storage
+spec:
+  type: ClusterIP                 # Solo accesible dentro del clúster
+  ports:
+    - port: 9000
+      targetPort: 9000
+      protocol: TCP
+      name: api
+    - port: 9001
+      targetPort: 9001
+      protocol: TCP
+      name: console
+  selector:
+    app: minio
