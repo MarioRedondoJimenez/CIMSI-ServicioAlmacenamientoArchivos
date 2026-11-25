@@ -1,41 +1,62 @@
-# Subtarea 4 — Credenciales S3 centralizadas
+# SUBTAREA 4 PAREJA 3
 
-Tarea asociada a la issue #12.
-
-Se ha creado el Secret `s3-credentials` en el namespace `core` para proporcionar a FastAPI las credenciales actuales de MinIO.
-
-La plantilla `s3-credentials.yaml.tmpl` obtiene los valores del Secret `minio-root-credentials`, ubicado en `storage`.
-
-| Campo de destino | Campo de origen |
-|---|---|
-| S3_ACCESS_KEY | MINIO_ROOT_USER |
-| S3_SECRET_KEY | MINIO_ROOT_PASSWORD |
-
-Para reproducir la creación se necesita el namespace `core`, el Secret de origen y acceso al clúster mediante `kubectl`.
-
-Desde la raíz del repositorio, en una sesión con `kubectl` configurado para el clúster, ejecutar el siguiente comando completo en una sola línea.
+1. Primero comprobamos el Secret `minio-root-credentials`, que ya estaba creado en el namespace `storage`. Vamos a reutilizar el usuario y la contraseña que contiene para que la API pueda conectarse a MinIO:
 
 ```bash
-kubectl get secret minio-root-credentials -n storage -o go-template-file=03-pareja3-storage/sprint1/s3-credentials.yaml.tmpl | kubectl apply -f -
+kubectl describe secret minio-root-credentials -n storage
 ```
 
-El comando rellena la plantilla con los valores Base64 existentes y aplica el manifiesto generado directamente a Kubernetes.
+2. Después preparamos el archivo `s3-credentials.yaml.tmpl`. Es una plantilla para crear el Secret `s3-credentials` en el namespace `core`, que es donde lo necesita la API. Ponemos los nombres `S3_ACCESS_KEY` y `S3_SECRET_KEY` para que coincidan con los que utiliza la configuración del repositorio:
 
-Para comprobar el resultado, ejecutar los siguientes comandos.
+```yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: s3-credentials
+  namespace: core
+type: Opaque
+data:
+  S3_ACCESS_KEY: {{ index .data "MINIO_ROOT_USER" }}
+  S3_SECRET_KEY: {{ index .data "MINIO_ROOT_PASSWORD" }}
+```
+
+3. Con la plantilla preparada, generamos el manifiesto y lo aplicamos al clúster. Así pasamos los valores en Base64 del Secret de MinIO al que necesita la API, sin copiar las claves a mano. Para hacerlo desde la raíz del repositorio, en una sesión con acceso a Kubernetes, utilizamos este comando:
+
+```bash
+kubectl get secret minio-root-credentials -n storage \
+  -o go-template-file=03-pareja3-storage/sprint1/s3-credentials.yaml.tmpl \
+  | kubectl apply -f -
+```
+
+En la prueba del nodo 5 teníamos la plantilla en `~/pareja3/s3-credentials.yaml.tmpl`, por lo que usamos esa ruta. Al volver a aplicarla apareció `secret/s3-credentials unchanged`, porque el Secret ya estaba creado con esos mismos valores:
+
+![Aplicación de la plantilla desde la sesión del nodo 5](capturas/subtarea_4_01_aplicacion.png)
+
+4. Por último, comprobamos que `s3-credentials` aparece en el namespace `core` y contiene los dos campos que necesita la API. Al describirlo vemos `S3_ACCESS_KEY` y `S3_SECRET_KEY`, con 5 y 16 bytes respectivamente:
 
 ```bash
 kubectl get secret s3-credentials -n core
 kubectl describe secret s3-credentials -n core
 ```
 
-En Concordia se comprobó la existencia del Secret de tipo `Opaque` con dos campos, `S3_ACCESS_KEY` y `S3_SECRET_KEY`.
+![Comprobación del Secret s3-credentials y sus dos campos](capturas/subtarea_4_02_secret.png)
 
-También se probó la plantilla copiada en `~/pareja3/s3-credentials.yaml.tmpl` desde la sesión interactiva del nodo 5. Al aplicarla de nuevo, Kubernetes devolvió el siguiente resultado.
+## Incidencias encontradas
 
-```text
-secret/s3-credentials unchanged
-```
+1. Al principio habíamos usado los nombres `ACCESS_KEY` y `SECRET_KEY`. Al revisar la configuración del repositorio vimos que la API esperaba `S3_ACCESS_KEY` y `S3_SECRET_KEY`, así que los cambiamos. En esta captura se ven los nombres ya corregidos, sin mostrar los valores de las credenciales:
 
-La ejecución directa mediante un comando SSH remoto intentó utilizar `/etc/rancher/k3s/k3s.yaml` y devolvió un error de permisos. La prueba se completó entrando primero al nodo 5 por SSH y ejecutando el comando desde su sesión interactiva, donde `kubectl` tenía acceso al clúster.
+![Nombres de los campos corregidos en el archivo de credenciales](capturas/subtarea_4_03_campos.png)
 
-Queda pendiente la confirmación de la pareja 2 de que FastAPI puede cargar y utilizar las credenciales.
+Después volvimos a aplicar el manifiesto y apareció `secret/s3-credentials configured`, indicando que el Secret se había actualizado:
+
+![Actualización del Secret después de corregir los nombres](capturas/subtarea_4_04_configured.png)
+
+2. También nos salió un error de permisos al intentar ejecutar el comando desde Windows mediante SSH. El mensaje indicaba que no se podía leer el archivo `/etc/rancher/k3s/k3s.yaml`:
+
+![Error de permisos al ejecutar el comando desde Windows mediante SSH](capturas/subtarea_4_05_error_ssh.png)
+
+Entramos primero por SSH al nodo 5 y ejecutamos el comando dentro de esa sesión. De esta forma funcionó y volvió a aparecer `secret/s3-credentials unchanged`:
+
+![Ejecución correcta dentro de la sesión del nodo 5](capturas/subtarea_4_01_aplicacion.png)
+
+Con esto hemos comprobado que el Secret está creado y contiene los campos esperados. Queda pendiente que la Pareja 2 confirme que la API puede cargar y utilizar estas credenciales para completar el criterio de cierre de la tarea #12.
