@@ -10,8 +10,8 @@ Hoja de ruta general dividida en **3 sprints semanales** (de jueves a jueves) pa
 
 | Sprint | Fechas | Enfoque principal | Entregable en Sprint Review (Jueves) | Estado |
 | :--- | :--- | :--- | :--- | :---: |
-| **[Sprint 1](./SPRINT_GOALS.md)** | **19 nov – 26 nov** | Cimientos y despliegue aislado | Clúster k3s levantado en los 5 nodos + API, MySQL, MinIO y Grafana funcionando por separado | 🟢 Activo |
-| **Sprint 2** | **26 nov – 3 dic** | Integración *end-to-end* y métricas | Subida y descarga real de archivos desde la API guardando metadatos en MySQL y binarios en MinIO + dashboards en Grafana | ⚪ Pendiente |
+| **Sprint 1** | **19 nov – 26 nov** | Cimientos y despliegue aislado | Clúster k3s levantado en los 5 nodos + API, MySQL, MinIO y Grafana funcionando por separado | ✅ Completado |
+| **[Sprint 2](./SPRINT_GOALS.md)** | **26 nov – 3 dic** | Integración *end-to-end* y métricas | Subida y descarga real de archivos desde la API guardando metadatos en MySQL y binarios en MinIO + balanceo HAProxy y dashboards en Grafana | 🟢 Activo |
 | **Sprint 3** | **3 dic – 10 dic** | Resiliencia, estrés y cierre | Pruebas de carga concurrente, simulación de caída de nodo sin pérdida de datos y documentación final cerrada | ⚪ Pendiente |
 
 ---
