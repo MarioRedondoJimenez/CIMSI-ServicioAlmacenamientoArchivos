@@ -1,0 +1,55 @@
+---
+apiVersion: apps/v1
+kind: Deployment                  # Mantiene MinIO siempre en marcha
+metadata:
+  name: minio-deployment
+  namespace: storage
+spec:
+  replicas: 1                     # Una copia de MinIO (la versión distribuida, en sprints posteriores)
+  selector:
+    matchLabels:
+      app: minio                  # Gestiona los pods con la etiqueta app=minio
+  template:                       # Plantilla del pod
+    metadata:
+      labels:
+        app: minio                # Etiqueta que usa el Service para encontrar el pod
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: tgcimsi26t06-nodo1   # Se ejecuta en el nodo1, donde está el disco
+      containers:
+      - name: minio
+        image: scnd/minio-mirror:RELEASE.2025-09-07T16-13-09Z   # Copia exacta de la imagen oficial (minio/minio ya no está disponible)
+        command: ["/usr/bin/minio"]   # Arranca MinIO directamente, sin el script de la imagen (exige CPU x86-64-v2)
+        args:                     # Arranque: "minio server /data --console-address :9001"
+        - server
+        - /data
+        - --console-address
+        - ":9001"
+        env:                      # Credenciales leídas del Secret, no escritas aquí
+        - name: MINIO_ROOT_USER
+          valueFrom:
+            secretKeyRef:
+              name: minio-root-credentials
+              key: MINIO_ROOT_USER
+        - name: MINIO_ROOT_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: minio-root-credentials
+              key: MINIO_ROOT_PASSWORD
+        ports:
+        - containerPort: 9000     # API S3 (la que usará la API de la pareja 2)
+        - containerPort: 9001     # Consola web
+        resources:                # Límites de CPU y memoria (cada nodo tiene 3 GB de RAM)
+          requests:
+            memory: "256Mi"
+            cpu: "100m"
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
+        volumeMounts:
+        - name: storage
+          mountPath: /data        # Lo que MinIO guarda en /data...
+      volumes:
+      - name: storage
+        persistentVolumeClaim:
+          claimName: minio-pvc    # ...va al disco del PVC (subtarea 1)

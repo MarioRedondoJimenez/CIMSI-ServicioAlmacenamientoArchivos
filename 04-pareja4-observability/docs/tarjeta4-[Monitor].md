@@ -30,32 +30,30 @@ Para consultar el chart disponible:
 helm search repo prometheus-community/kube-prometheus-stack
 ```
 
-### 1.2. Crear el namespace e instalar el chart
+### 1.2. Instalar el chart
 
-En esta instalación se utilizó el namespace `monitor` y el nombre de
-release `monitor`:
+Se utiliza el namespace `monitoring`, creado previamente por la Pareja 1
+(tarjeta 1), y el nombre de release `monitor`:
 
 ``` bash
-kubectl create namespace monitor
-helm install monitor prometheus-community/kube-prometheus-stack --namespace monitor
+helm install monitor prometheus-community/kube-prometheus-stack --namespace monitoring
 ```
 
-> Nota: el namespace utilizado en esta instalación es `monitor` (no
-> `monitoring`). Por eso los nombres de los servicios generados por Helm
-> llevan el prefijo `monitor-`.
+> Nota: los nombres de los servicios generados por Helm llevan el prefijo
+> del nombre del release (`monitor-`).
 
 ### 1.3. Comprobar el despliegue
 
 Se comprobaron los pods:
 
 ``` bash
-kubectl get pods -n monitor
+kubectl get pods -n monitoring
 ```
 
 Y los servicios:
 
 ``` bash
-kubectl get svc -n monitor
+kubectl get svc -n monitoring
 ```
 
 Entre los servicios desplegados se identificaron:
@@ -98,7 +96,7 @@ acceder al servidor a través de la red Tailscale.
 El primer intento se realizó con:
 
 ``` bash
-kubectl port-forward -n monitor svc/monitor-grafana 3001:80
+kubectl port-forward -n monitoring svc/monitor-grafana 3001:80
 ```
 
 Este comando mostró que el servicio escuchaba únicamente en
@@ -111,7 +109,7 @@ Se corrigió especificando la IP Tailscale del servidor:
 ``` bash
 kubectl port-forward \
   --address <IP_TAILSCALE_DEL_MASTER> \
-  -n monitor \
+  -n monitoring \
   svc/monitor-grafana 3001:80
 ```
 
@@ -139,7 +137,7 @@ Secret creado por Helm:
 
 ``` bash
 kubectl get secret monitor-grafana \
-  -n monitor \
+  -n monitoring \
   -o jsonpath="{.data.admin-password}" | base64 -d
 ```
 
@@ -147,7 +145,7 @@ Si el nombre del Secret no coincide, se pueden listar los secretos del
 namespace:
 
 ``` bash
-kubectl get secrets -n monitor
+kubectl get secrets -n monitoring
 ```
 
 **Comprobación:** se confirmó el acceso a la interfaz web de Grafana
@@ -161,7 +159,7 @@ Se identificó el servicio correcto de Prometheus consultando los
 servicios del namespace:
 
 ``` bash
-kubectl get svc -n monitor
+kubectl get svc -n monitoring
 ```
 
 El servicio desplegado por Helm tiene el nombre:
@@ -178,7 +176,7 @@ real del nodo máster:
 ``` bash
 kubectl port-forward \
   --address <IP_TAILSCALE_DEL_MASTER> \
-  -n monitor \
+  -n monitoring \
   svc/monitor-kube-prometheus-st-prometheus 9090:9090
 ```
 
@@ -259,11 +257,11 @@ kubectl get nodes -o wide
 Para comprobar los pods de monitorización:
 
 ``` bash
-kubectl get pods -n monitor
+kubectl get pods -n monitoring
 ```
 
 Para comprobar los servicios:
 
 ``` bash
-kubectl get svc -n monitor
+kubectl get svc -n monitoring
 ```

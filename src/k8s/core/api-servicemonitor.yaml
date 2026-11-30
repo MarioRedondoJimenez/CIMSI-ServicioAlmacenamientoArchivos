@@ -1,0 +1,21 @@
+# Indica a Prometheus (kube-prometheus-stack) que recoja GET /metrics de cada réplica de la API.
+# Requiere que la monitorización ya esté instalada (crea el tipo ServiceMonitor).
+# La etiqueta "release" coincide con el release de Helm de la Pareja 4 ("monitor"), que es la que
+# Prometheus busca por defecto; con k8s/monitoring/values.yaml se recoge cualquier ServiceMonitor.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: file-storage-api
+  namespace: core
+  labels:
+    app.kubernetes.io/name: file-storage-api
+    app.kubernetes.io/part-of: file-storage-service
+    release: monitor
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: file-storage-api
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
