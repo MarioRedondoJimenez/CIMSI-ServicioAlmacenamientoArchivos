@@ -1,0 +1,49 @@
+---
+- hosts: haproxy
+  name: Despliegue Keepalived y VIP en Nodo 1 y Nodo 4
+  become: true
+  vars:
+    keepalived_packages:
+      - keepalived
+      - psmisc
+    keepalived_config_dest: /etc/keepalived/keepalived.conf
+
+  tasks:
+    - name: Instalar paquetes de Keepalived
+      ansible.builtin.apt:
+        name: "{{ keepalived_packages }}"
+        state: present
+        update_cache: true
+
+    - name: Copiar configuracion de Keepalived MASTER en Nodo 1
+      ansible.builtin.copy:
+        src: ../files/keepalived_master.conf
+        dest: "{{ keepalived_config_dest }}"
+        owner: root
+        group: root
+        mode: "0644"
+      when: inventory_hostname == 'nodo1'
+      notify: restart keepalived service
+
+    - name: Copiar configuracion de Keepalived BACKUP en Nodo 4
+      ansible.builtin.copy:
+        src: ../files/keepalived_backup.conf
+        dest: "{{ keepalived_config_dest }}"
+        owner: root
+        group: root
+        mode: "0644"
+      when: inventory_hostname == 'nodo4'
+      notify: restart keepalived service
+
+    - name: Iniciar y habilitar servicio Keepalived
+      ansible.builtin.service:
+        name: keepalived
+        state: started
+        enabled: true
+
+  handlers:
+    - name: restart keepalived service
+      ansible.builtin.service:
+        name: keepalived
+        state: restarted
+        enabled: true
