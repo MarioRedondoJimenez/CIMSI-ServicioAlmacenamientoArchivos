@@ -12,6 +12,13 @@
       - 8404
 
   tasks:
+    - name: Permitir enlazar la IP virtual aunque el nodo sea backup
+      sysctl:
+        name: net.ipv4.ip_nonlocal_bind
+        value: '1'
+        state: present
+        reload: yes
+
     - name: Instalar paquetes de HAProxy
       ansible.builtin.apt:
         name: "{{ haproxy_packages }}"
