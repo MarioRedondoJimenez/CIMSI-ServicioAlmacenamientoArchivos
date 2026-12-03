@@ -35,11 +35,27 @@
       when: inventory_hostname == 'nodo4'
       notify: restart keepalived service
 
+    - name: Permitir VRRP desde el otro balanceador
+      ansible.builtin.iptables:
+        chain: INPUT
+        protocol: vrrp
+        source: "{{ hostvars[item].ansible_host }}"
+        jump: ACCEPT
+        action: insert
+      loop: "{{ groups['haproxy'] | difference([inventory_hostname]) }}"
+
     - name: Iniciar y habilitar servicio Keepalived
       ansible.builtin.service:
         name: keepalived
         state: started
         enabled: true
+
+    - name: Verificar puerto 80 activo en la VIP 192.168.120.160
+      ansible.builtin.wait_for:
+        port: 80
+        host: 192.168.120.160
+        timeout: 5
+      run_once: true
 
   handlers:
     - name: restart keepalived service
