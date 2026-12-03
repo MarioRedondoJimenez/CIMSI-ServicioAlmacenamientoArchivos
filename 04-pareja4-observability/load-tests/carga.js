@@ -1,7 +1,7 @@
 // carga.js — Prueba de carga del servicio de almacenamiento de archivos (tarjeta #35)
 //
 // Uso (desde 04-pareja4-observability/load-tests/, después de ejecutar generar-archivos.sh):
-//   k6 run -e BASE_URL=http://<ip-nodo>:30080 -e ESCENARIO=smoke carga.js
+//   k6 run -e BASE_URL=http://<ip-nodo>:30080 -e ESCENARIO=smoke -e DESTINO=nodeport carga.js
 // Escenarios: smoke | rampa | estres | resiliencia
 
 import http from 'k6/http';
@@ -10,6 +10,8 @@ import { textSummary } from 'https://jslib.k6.io/k6-summary/0.1.0/index.js';
 
 const BASE_URL = __ENV.BASE_URL;
 const ESCENARIO = __ENV.ESCENARIO || 'smoke';
+// Destino de la prueba (nodeport, haproxy...): solo se usa en el nombre del JSON de resultados.
+const DESTINO = __ENV.DESTINO || 'sin-destino';
 
 if (!BASE_URL) {
   throw new Error('Falta la URL de la API: usa -e BASE_URL=http://<ip>:<puerto>');
@@ -127,11 +129,11 @@ export default function () {
   sleep(1);
 }
 
-// Al terminar: resumen en pantalla + JSON en results/<escenario>-<fecha>.json
+// Al terminar: resumen en pantalla + JSON en results/<escenario>-<destino>-<fecha>.json
 export function handleSummary(data) {
   const fecha = new Date().toISOString().replace(/[:.]/g, '-');
   return {
     stdout: textSummary(data, { indent: ' ', enableColors: true }),
-    [`results/${ESCENARIO}-${fecha}.json`]: JSON.stringify(data, null, 2),
+    [`results/${ESCENARIO}-${DESTINO}-${fecha}.json`]: JSON.stringify(data, null, 2),
   };
 }
