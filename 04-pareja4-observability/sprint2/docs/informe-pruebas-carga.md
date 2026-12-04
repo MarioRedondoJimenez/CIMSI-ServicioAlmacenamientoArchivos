@@ -191,9 +191,9 @@ Al borrar una de las 3 réplicas de la API en plena carga:
 
 <!-- Guardar las capturas en 04-pareja4-observability/docs/capturas/ y enlazarlas así: -->
 
-- Grafana antes de las pruebas: `![Grafana antes](capturas/grafana-antes.png)`
-- Grafana durante la rampa: `![Grafana rampa](capturas/grafana-rampa-pico.png)`
-- Grafana durante el estrés: `![Grafana estrés](capturas/grafana-estres-pico.png)`
-- Prometheus, Target health: `![Targets](capturas/prometheus-targets.png)`
-- Resiliencia, terminal de vigilancia: `![Vigilancia](capturas/resiliencia-pods.png)`
-- Resiliencia, resumen de k6: `![k6 resiliencia](capturas/resiliencia-k6.png)`
+- Grafana antes de las pruebas: `![Grafana antes](img/grafana-antes.png)`
+- Grafana durante la rampa: `![Grafana rampa](img/grafana-rampa-pico.png)`
+- Grafana durante el estrés: `![Grafana estrés](img/grafana-estres-pico.png)`
+- Prometheus, Target health: `![Targets](img/prometheus-targets.png)`
+- Resiliencia, terminal de vigilancia: `![Vigilancia](img/resiliencia-pods.png)`
+- Resiliencia, resumen de k6: `![k6 resiliencia](img/resiliencia-k6.png)`
