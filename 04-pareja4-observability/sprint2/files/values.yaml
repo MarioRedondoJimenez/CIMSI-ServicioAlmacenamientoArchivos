@@ -1,0 +1,44 @@
+prometheus:
+  prometheusSpec:
+    nodeSelector:
+      role.obs: "true"
+
+    serviceMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+
+alertmanager:
+  alertmanagerSpec:
+    nodeSelector:
+      role.obs: "true"
+
+grafana:
+  nodeSelector:
+    role.obs: "true"
+  persistence:
+    enabled: true
+    size: 2Gi
+
+kube-state-metrics:
+  nodeSelector:
+    role.obs: "true"
+
+prometheusOperator:
+  nodeSelector:
+    role.obs: "true"
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+kubeEtcd:
+  enabled: false
+
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+kubeEtcd:
+  enabled: false

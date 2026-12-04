@@ -1,0 +1,160 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: alertas
+  namespace: monitoring
+  labels:
+    release: monitor
+spec:
+  groups:
+    # ------------------------------------------------------------------ Nodos
+    - name: nodos
+      rules:
+        - alert: NodoCPUAlta
+          expr: |
+            100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])))
+              * on(instance) group_left(nodename) node_uname_info
+            > 85
+          for: 5m
+          labels:
+            severity: warning
+            proyecto: cimsi
+          annotations:
+            summary: "CPU alta en {{ $labels.nodename }}"
+            description: "El nodo {{ $labels.nodename }} lleva más de 5 min por encima del 85 % de CPU (ahora {{ $value | printf \"%.1f\" }} %)."
+
+        - alert: NodoRAMAlta
+          expr: |
+            100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)
+              * on(instance) group_left(nodename) node_uname_info
+            > 90
+          for: 5m
+          labels:
+            severity: warning
+            proyecto: cimsi
+          annotations:
+            summary: "RAM alta en {{ $labels.nodename }}"
+            description: "El nodo {{ $labels.nodename }} lleva más de 5 min por encima del 90 % de RAM (ahora {{ $value | printf \"%.1f\" }} %)."
+
+        - alert: NodoNoListo
+          expr: kube_node_status_condition{condition="Ready",status="true"} == 0
+          for: 2m
+          labels:
+            severity: critical
+            proyecto: cimsi
+          annotations:
+            summary: "Nodo {{ $labels.node }} no está Ready"
+            description: "El nodo {{ $labels.node }} lleva más de 2 min fuera de servicio en k3s."
+
+    # ------------------------------------------------------------------ Discos de datos
+    - name: discos
+      rules:
+        # Mismo cálculo que df (excluye el 5 % reservado de ext4), igual que el dashboard.
+        - alert: DiscoDatosAviso
+          expr: |
+            100 * (node_filesystem_size_bytes{mountpoint=~"/mnt/data/.*"} - node_filesystem_free_bytes{mountpoint=~"/mnt/data/.*"})
+                / (node_filesystem_size_bytes{mountpoint=~"/mnt/data/.*"} - node_filesystem_free_bytes{mountpoint=~"/mnt/data/.*"}
+                   + node_filesystem_avail_bytes{mountpoint=~"/mnt/data/.*"})
+              * on(instance) group_left(nodename) node_uname_info
+            > 80
+          for: 5m
+          labels:
+            severity: warning
+            proyecto: cimsi
+          annotations:
+            summary: "Disco {{ $labels.mountpoint }} al {{ $value | printf \"%.0f\" }} % en {{ $labels.nodename }}"
+            description: "El disco de datos {{ $labels.mountpoint }} de {{ $labels.nodename }} supera el 80 % de uso."
+
+        - alert: DiscoDatosCritico
+          expr: |
+            100 * (node_filesystem_size_bytes{mountpoint=~"/mnt/data/.*"} - node_filesystem_free_bytes{mountpoint=~"/mnt/data/.*"})
+                / (node_filesystem_size_bytes{mountpoint=~"/mnt/data/.*"} - node_filesystem_free_bytes{mountpoint=~"/mnt/data/.*"}
+                   + node_filesystem_avail_bytes{mountpoint=~"/mnt/data/.*"})
+              * on(instance) group_left(nodename) node_uname_info
+            > 90
+          for: 2m
+          labels:
+            severity: critical
+            proyecto: cimsi
+          annotations:
+            summary: "Disco {{ $labels.mountpoint }} casi lleno en {{ $labels.nodename }}"
+            description: "El disco de datos {{ $labels.mountpoint }} de {{ $labels.nodename }} supera el 90 % (ahora {{ $value | printf \"%.0f\" }} %)."
+
+        - alert: DiscoSeLlenaraEn24h
+          expr: |
+            (
+              predict_linear(node_filesystem_avail_bytes{mountpoint=~"/mnt/data/.*"}[6h], 24 * 3600)
+                * on(instance) group_left(nodename) node_uname_info
+            ) < 0 and on(instance, mountpoint)
+            (node_filesystem_avail_bytes{mountpoint=~"/mnt/data/.*"} / node_filesystem_size_bytes{mountpoint=~"/mnt/data/.*"} < 0.5)
+          for: 30m
+          labels:
+            severity: warning
+            proyecto: cimsi
+          annotations:
+            summary: "{{ $labels.mountpoint }} se llenará en menos de 24 h en {{ $labels.nodename }}"
+            description: "Al ritmo de escritura de las últimas 6 h, el disco {{ $labels.mountpoint }} de {{ $labels.nodename }} se quedará sin espacio en menos de un día."
+
+    # ------------------------------------------------------------------ Contenedores y pods
+    - name: k3s
+      rules:
+        - alert: ReiniciosContenedor
+          expr: |
+            sum by (namespace, pod, container) (
+              increase(kube_pod_container_status_restarts_total{namespace=~"core|storage|monitoring"}[15m])
+            ) > 3
+          labels:
+            severity: warning
+            proyecto: cimsi
+          annotations:
+            summary: "Reinicios en {{ $labels.namespace }}/{{ $labels.pod }}"
+            description: "El contenedor {{ $labels.container }} del pod {{ $labels.pod }} se ha reiniciado {{ $value | printf \"%.0f\" }} veces en 15 min."
+
+        - alert: PodNoArranca
+          expr: |
+            sum by (namespace, pod, phase) (
+              kube_pod_status_phase{namespace=~"core|storage|monitoring", phase=~"Pending|Failed"}
+            ) > 0
+          for: 5m
+          labels:
+            severity: warning
+            proyecto: cimsi
+          annotations:
+            summary: "Pod {{ $labels.namespace }}/{{ $labels.pod }} en {{ $labels.phase }}"
+            description: "El pod {{ $labels.pod }} lleva más de 5 min en estado {{ $labels.phase }}. Revisar con kubectl describe pod."
+
+    # ------------------------------------------------------------------ Servicios
+    - name: servicios
+      rules:
+        - alert: APIReplicasCaidas
+          expr: (sum(up{namespace="core"}) or vector(0)) < 3
+          for: 2m
+          labels:
+            severity: warning
+            proyecto: cimsi
+          annotations:
+            summary: "Solo {{ $value }} de 3 réplicas de la API responden"
+            description: "Prometheus no puede recoger métricas de todas las réplicas de la API en core."
+
+        - alert: APIErrores5xx
+          expr: |
+            100 * sum(rate(http_requests_total{namespace="core", status="5xx"}[5m]))
+                / sum(rate(http_requests_total{namespace="core"}[5m]))
+            > 5
+          for: 5m
+          labels:
+            severity: critical
+            proyecto: cimsi
+          annotations:
+            summary: "La API devuelve {{ $value | printf \"%.1f\" }} % de errores 5xx"
+            description: "Más del 5 % de las peticiones a la API fallan con 5xx desde hace 5 min (MinIO o MySQL pueden no estar disponibles)."
+
+        - alert: MinIOCaido
+          expr: (max(up{job="minio-svc"}) or vector(0)) == 0
+          for: 2m
+          labels:
+            severity: critical
+            proyecto: cimsi
+          annotations:
+            summary: "MinIO no responde"
+            description: "Prometheus no puede contactar con minio-svc desde hace 2 min."
