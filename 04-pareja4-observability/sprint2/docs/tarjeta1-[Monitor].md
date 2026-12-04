@@ -209,13 +209,6 @@ prometheus_tsdb_head_series
 rate(prometheus_tsdb_head_samples_appended_total[5m])
 ```
 
-Grafana solo guarda una base de datos SQLite de pocos MB.
-
-> Pendiente: en el `describe` del pod se ve que el volumen de datos de
-> Prometheus es `EmptyDir`, es decir, se pierde si el pod se reinicia.
-> Para el Sprint 3 se configurará la persistencia sobre el disco de 40
-> GB del Nodo 5 (`/mnt/data/prometheus`).
-
 ### 1.5. Comprobar los objetivos de monitorización
 
 En `http://<IP_TAILSCALE_DEL_MASTER>:9090/targets` y en **Graph**:
@@ -408,10 +401,6 @@ minio_audit_failed_messages{server="127.0.0.1:9000",target_id="sys_console_0"} 0
 
 **Comprobación:** MinIO devuelve métricas (no un `403`) y el tráfico de
 `monitoring` a `storage` está permitido.
-
-> Cuando la Pareja 3 aplique las `NetworkPolicy` de este sprint, tendrá
-> que permitir el puerto 9000 desde el namespace `monitoring`. Si no, se
-> cortará la recogida de métricas.
 
 ### 3.4. Crear el ServiceMonitor
 
