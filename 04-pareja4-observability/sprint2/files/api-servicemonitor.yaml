@@ -1,0 +1,17 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: api
+  namespace: monitoring          # vive con el resto de la monitorización
+  labels:
+    release: monitor             # para que vuestro Prometheus lo detecte
+spec:
+  namespaceSelector:
+    matchNames: [core]           # busca el Service en el namespace de la API
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: file-storage-api   # ← pon aquí el valor que te salió en el paso 1
+  endpoints:
+    - port: http                 # nombre del puerto del Service, no el número
+      path: /metrics
+      interval: 15s
