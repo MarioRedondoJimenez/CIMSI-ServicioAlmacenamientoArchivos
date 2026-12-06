@@ -1,11 +1,8 @@
 # Gestión Ágil y Sprints — Proyecto CIMSI
 
 ![Metodología](https://img.shields.io/badge/Metodologia-Scrumban-2563EB?style=for-the-badge)
-![Sprint Activo](https://img.shields.io/badge/Sprint_Activo-Sprint_1_%7C_19--26_Nov-16A34A?style=for-the-badge)
+![Sprint Activo](https://img.shields.io/badge/Sprint_Activo-Sprint_3_%7C_3--10_Dic-16A34A?style=for-the-badge)
 ![Equipo](https://img.shields.io/badge/Equipo-8_Personas_%7C_4_Parejas-EA580C?style=for-the-badge)
-
-> [!IMPORTANT]
-> **Foco de esta semana:** Estamos ejecutando el **[Sprint 1 — Cimientos y despliegue base](./SPRINT_GOALS.md)**. Revisa los compromisos de tu pareja antes de abrir un Pull Request.
 
 ## Documentación de Planificación
 
