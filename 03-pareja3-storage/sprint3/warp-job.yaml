@@ -1,0 +1,60 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: warp-benchmark
+  namespace: storage
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app: warp-benchmark
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        kubernetes.io/hostname: tgcimsi26t06-nodo5
+      volumes:
+        - name: warp-bin
+          hostPath:
+            path: /home/ubuntu/pareja3/warp
+        - name: results
+          hostPath:
+            path: /home/ubuntu/pareja3/warp-results
+      containers:
+        - name: warp
+          image: alpine:3.20
+          env:
+            - name: MINIO_ROOT_USER
+              valueFrom:
+                secretKeyRef:
+                  name: minio-root-credentials
+                  key: MINIO_ROOT_USER
+            - name: MINIO_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: minio-root-credentials
+                  key: MINIO_ROOT_PASSWORD
+          command: ["sh", "-c"]
+          args:
+            - |
+              cd /results
+              for SIZE in 1KiB 1MiB; do
+                for C in 1 2 4 8 16 32; do
+                  echo "=== PUT $SIZE concurrencia $C ===" >> resultados.txt
+                  /warp/warp put --host minio-svc:9000 --access-key "$MINIO_ROOT_USER" --secret-key "$MINIO_ROOT_PASSWORD" --bucket warp-bench --obj.size $SIZE --concurrent $C --duration 20s >> resultados.txt 2>&1
+                  echo "=== GET $SIZE concurrencia $C ===" >> resultados.txt
+                  /warp/warp get --host minio-svc:9000 --access-key "$MINIO_ROOT_USER" --secret-key "$MINIO_ROOT_PASSWORD" --bucket warp-bench --obj.size $SIZE --concurrent $C --duration 20s --objects 100 >> resultados.txt 2>&1
+                done
+              done
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "1000m"
+          volumeMounts:
+            - name: warp-bin
+              mountPath: /warp
+            - name: results
+              mountPath: /results
