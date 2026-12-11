@@ -1,0 +1,703 @@
+nohup: ignoring input
+11:40:26
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   711m         94Mi            
+file-storage-api-56795bfcdb-x4w45   565m         99Mi            
+mysql-0                             100m         599Mi           
+mysql-1                             13m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   487m         24%      1009Mi          25%         
+tgcimsi26t06-nodo2   884m         44%      1360Mi          34%         
+tgcimsi26t06-nodo3   643m         32%      1264Mi          32%         
+tgcimsi26t06-nodo4   45m          2%       662Mi           16%         
+tgcimsi26t06-nodo5   571m         14%      3516Mi          44%         
+
+11:40:41
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   572m         94Mi            
+file-storage-api-56795bfcdb-x4w45   596m         99Mi            
+mysql-0                             101m         599Mi           
+mysql-1                             14m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   468m         23%      1008Mi          25%         
+tgcimsi26t06-nodo2   732m         36%      1360Mi          34%         
+tgcimsi26t06-nodo3   702m         35%      1264Mi          32%         
+tgcimsi26t06-nodo4   45m          2%       662Mi           16%         
+tgcimsi26t06-nodo5   518m         12%      3516Mi          44%         
+
+11:40:57
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   57m          94Mi            
+file-storage-api-56795bfcdb-x4w45   194m         99Mi            
+mysql-0                             54m          599Mi           
+mysql-1                             23m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   82m          4%       1009Mi          25%         
+tgcimsi26t06-nodo2   78m          3%       1360Mi          34%         
+tgcimsi26t06-nodo3   231m         11%      1262Mi          32%         
+tgcimsi26t06-nodo4   43m          2%       662Mi           16%         
+tgcimsi26t06-nodo5   486m         12%      3506Mi          44%         
+
+11:41:12
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   991m         94Mi            
+file-storage-api-56795bfcdb-x4w45   549m         99Mi            
+mysql-0                             104m         599Mi           
+mysql-1                             15m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   532m         26%      1009Mi          25%         
+tgcimsi26t06-nodo2   1188m        59%      1360Mi          34%         
+tgcimsi26t06-nodo3   573m         28%      1264Mi          32%         
+tgcimsi26t06-nodo4   46m          2%       662Mi           16%         
+tgcimsi26t06-nodo5   544m         13%      3516Mi          44%         
+
+11:41:27
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   991m         94Mi            
+file-storage-api-56795bfcdb-x4w45   358m         99Mi            
+mysql-0                             104m         600Mi           
+mysql-1                             12m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   497m         24%      1008Mi          25%         
+tgcimsi26t06-nodo2   1184m        59%      1361Mi          34%         
+tgcimsi26t06-nodo3   321m         16%      1263Mi          32%         
+tgcimsi26t06-nodo4   49m          2%       662Mi           16%         
+tgcimsi26t06-nodo5   510m         12%      3517Mi          44%         
+
+11:41:43
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   1025m        94Mi            
+file-storage-api-56795bfcdb-x4w45   514m         99Mi            
+mysql-0                             104m         600Mi           
+mysql-1                             13m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   530m         26%      1009Mi          25%         
+tgcimsi26t06-nodo2   1202m        60%      1361Mi          34%         
+tgcimsi26t06-nodo3   587m         29%      1265Mi          32%         
+tgcimsi26t06-nodo4   48m          2%       663Mi           16%         
+tgcimsi26t06-nodo5   611m         15%      3536Mi          44%         
+
+11:41:58
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   87m          94Mi            
+file-storage-api-56795bfcdb-x4w45   90m          99Mi            
+mysql-0                             75m          599Mi           
+mysql-1                             21m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   236m         11%      1008Mi          25%         
+tgcimsi26t06-nodo2   395m         19%      1360Mi          34%         
+tgcimsi26t06-nodo3   126m         6%       1264Mi          32%         
+tgcimsi26t06-nodo4   44m          2%       662Mi           16%         
+tgcimsi26t06-nodo5   394m         9%       3526Mi          44%         
+
+11:42:14
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   746m         94Mi            
+file-storage-api-56795bfcdb-x4w45   643m         99Mi            
+mysql-0                             75m          599Mi           
+mysql-1                             21m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   390m         19%      1009Mi          25%         
+tgcimsi26t06-nodo2   1038m        51%      1359Mi          34%         
+tgcimsi26t06-nodo3   774m         38%      1266Mi          32%         
+tgcimsi26t06-nodo4   52m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   527m         13%      3538Mi          44%         
+
+11:42:29
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   1015m        94Mi            
+file-storage-api-56795bfcdb-x4w45   1008m        99Mi            
+mysql-0                             155m         599Mi           
+mysql-1                             15m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   567m         28%      1008Mi          25%         
+tgcimsi26t06-nodo2   1230m        61%      1359Mi          34%         
+tgcimsi26t06-nodo3   1051m        52%      1265Mi          32%         
+tgcimsi26t06-nodo4   43m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   609m         15%      3507Mi          44%         
+
+11:42:44
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   1028m        94Mi            
+file-storage-api-56795bfcdb-x4w45   871m         99Mi            
+mysql-0                             159m         599Mi           
+mysql-1                             8m           555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   584m         29%      1009Mi          25%         
+tgcimsi26t06-nodo2   1236m        61%      1359Mi          34%         
+tgcimsi26t06-nodo3   935m         46%      1266Mi          32%         
+tgcimsi26t06-nodo4   48m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   640m         16%      3509Mi          44%         
+
+11:43:00
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   1027m        94Mi            
+file-storage-api-56795bfcdb-x4w45   856m         99Mi            
+mysql-0                             151m         599Mi           
+mysql-1                             10m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   582m         29%      1008Mi          25%         
+tgcimsi26t06-nodo2   1236m        61%      1360Mi          34%         
+tgcimsi26t06-nodo3   906m         45%      1265Mi          32%         
+tgcimsi26t06-nodo4   45m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   610m         15%      3509Mi          44%         
+
+11:43:15
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   1027m        94Mi            
+file-storage-api-56795bfcdb-x4w45   435m         99Mi            
+mysql-0                             122m         599Mi           
+mysql-1                             17m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   258m         12%      1009Mi          25%         
+tgcimsi26t06-nodo2   276m         13%      1359Mi          34%         
+tgcimsi26t06-nodo3   384m         19%      1266Mi          32%         
+tgcimsi26t06-nodo4   47m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   493m         12%      3495Mi          44%         
+
+11:43:30
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   451m         95Mi            
+file-storage-api-56795bfcdb-x4w45   409m         99Mi            
+mysql-0                             56m          599Mi           
+mysql-1                             17m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   327m         16%      1008Mi          25%         
+tgcimsi26t06-nodo2   804m         40%      1360Mi          34%         
+tgcimsi26t06-nodo3   715m         35%      1266Mi          32%         
+tgcimsi26t06-nodo4   50m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   533m         13%      3479Mi          43%         
+
+11:43:46
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   1057m        95Mi            
+file-storage-api-56795bfcdb-x4w45   875m         99Mi            
+mysql-0                             163m         599Mi           
+mysql-1                             15m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   567m         28%      1009Mi          25%         
+tgcimsi26t06-nodo2   1274m        63%      1360Mi          34%         
+tgcimsi26t06-nodo3   931m         46%      1267Mi          32%         
+tgcimsi26t06-nodo4   42m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   690m         17%      3480Mi          43%         
+
+11:44:01
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   1068m        95Mi            
+file-storage-api-56795bfcdb-x4w45   802m         99Mi            
+mysql-0                             156m         599Mi           
+mysql-1                             10m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   579m         28%      1008Mi          25%         
+tgcimsi26t06-nodo2   1272m        63%      1361Mi          34%         
+tgcimsi26t06-nodo3   875m         43%      1266Mi          32%         
+tgcimsi26t06-nodo4   44m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   641m         16%      3479Mi          43%         
+
+11:44:16
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   1057m        95Mi            
+file-storage-api-56795bfcdb-x4w45   739m         99Mi            
+mysql-0                             153m         599Mi           
+mysql-1                             10m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   566m         28%      1009Mi          25%         
+tgcimsi26t06-nodo2   1263m        63%      1360Mi          34%         
+tgcimsi26t06-nodo3   833m         41%      1266Mi          32%         
+tgcimsi26t06-nodo4   44m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   668m         16%      3482Mi          43%         
+
+11:44:32
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   359m         94Mi            
+file-storage-api-56795bfcdb-x4w45   739m         99Mi            
+mysql-0                             70m          599Mi           
+mysql-1                             17m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   321m         16%      1011Mi          25%         
+tgcimsi26t06-nodo2   562m         28%      1360Mi          34%         
+tgcimsi26t06-nodo3   361m         18%      1265Mi          32%         
+tgcimsi26t06-nodo4   43m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   509m         12%      3460Mi          43%         
+
+11:44:47
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   359m         94Mi            
+file-storage-api-56795bfcdb-x4w45   137m         100Mi           
+mysql-0                             96m          599Mi           
+mysql-1                             23m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   212m         10%      1012Mi          25%         
+tgcimsi26t06-nodo2   715m         35%      1361Mi          34%         
+tgcimsi26t06-nodo3   624m         31%      1266Mi          32%         
+tgcimsi26t06-nodo4   47m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   523m         13%      3475Mi          43%         
+
+11:45:03
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   876m         95Mi            
+file-storage-api-56795bfcdb-x4w45   1120m        100Mi           
+mysql-0                             199m         599Mi           
+mysql-1                             10m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   591m         29%      1011Mi          25%         
+tgcimsi26t06-nodo2   1283m        64%      1361Mi          34%         
+tgcimsi26t06-nodo3   1189m        59%      1266Mi          32%         
+tgcimsi26t06-nodo4   44m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   736m         18%      3453Mi          43%         
+
+11:45:18
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   876m         95Mi            
+file-storage-api-56795bfcdb-x4w45   1115m        100Mi           
+mysql-0                             203m         599Mi           
+mysql-1                             9m           555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   629m         31%      1012Mi          25%         
+tgcimsi26t06-nodo2   1328m        66%      1360Mi          34%         
+tgcimsi26t06-nodo3   1211m        60%      1267Mi          32%         
+tgcimsi26t06-nodo4   102m         5%       661Mi           16%         
+tgcimsi26t06-nodo5   970m         24%      3484Mi          43%         
+
+11:45:33
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   1026m        96Mi            
+file-storage-api-56795bfcdb-x4w45   1118m        100Mi           
+mysql-0                             194m         599Mi           
+mysql-1                             9m           555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   608m         30%      1011Mi          25%         
+tgcimsi26t06-nodo2   1312m        65%      1361Mi          34%         
+tgcimsi26t06-nodo3   1219m        60%      1266Mi          32%         
+tgcimsi26t06-nodo4   68m          3%       661Mi           16%         
+tgcimsi26t06-nodo5   902m         22%      3483Mi          43%         
+
+11:45:49
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   717m         95Mi            
+file-storage-api-56795bfcdb-x4w45   887m         100Mi           
+mysql-0                             156m         599Mi           
+mysql-1                             10m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   431m         21%      1012Mi          25%         
+tgcimsi26t06-nodo2   714m         35%      1360Mi          34%         
+tgcimsi26t06-nodo3   672m         33%      1267Mi          32%         
+tgcimsi26t06-nodo4   46m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   722m         18%      3518Mi          44%         
+
+11:46:04
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   452m         96Mi            
+file-storage-api-56795bfcdb-x4w45   136m         100Mi           
+mysql-0                             90m          599Mi           
+mysql-1                             28m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   228m         11%      1011Mi          25%         
+tgcimsi26t06-nodo2   601m         30%      1361Mi          34%         
+tgcimsi26t06-nodo3   429m         21%      1266Mi          32%         
+tgcimsi26t06-nodo4   56m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   514m         12%      3539Mi          44%         
+
+11:46:19
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   1042m        96Mi            
+file-storage-api-56795bfcdb-x4w45   1135m        101Mi           
+mysql-0                             90m          599Mi           
+mysql-1                             12m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   573m         28%      1012Mi          25%         
+tgcimsi26t06-nodo2   1305m        65%      1360Mi          34%         
+tgcimsi26t06-nodo3   1206m        60%      1268Mi          32%         
+tgcimsi26t06-nodo4   43m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   748m         18%      3545Mi          44%         
+
+11:46:35
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   1033m        96Mi            
+file-storage-api-56795bfcdb-x4w45   1128m        101Mi           
+mysql-0                             200m         599Mi           
+mysql-1                             7m           555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   585m         29%      1011Mi          25%         
+tgcimsi26t06-nodo2   1303m        65%      1361Mi          34%         
+tgcimsi26t06-nodo3   1204m        60%      1267Mi          32%         
+tgcimsi26t06-nodo4   55m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   785m         19%      3546Mi          44%         
+
+11:46:50
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   1032m        96Mi            
+file-storage-api-56795bfcdb-x4w45   1126m        101Mi           
+mysql-0                             205m         599Mi           
+mysql-1                             13m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   582m         29%      1013Mi          25%         
+tgcimsi26t06-nodo2   1305m        65%      1360Mi          34%         
+tgcimsi26t06-nodo3   1199m        59%      1267Mi          32%         
+tgcimsi26t06-nodo4   56m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   856m         21%      3547Mi          44%         
+
+11:47:06
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   582m         96Mi            
+file-storage-api-56795bfcdb-x4w45   1064m        101Mi           
+mysql-0                             199m         599Mi           
+mysql-1                             10m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   439m         21%      1012Mi          25%         
+tgcimsi26t06-nodo2   798m         39%      1361Mi          34%         
+tgcimsi26t06-nodo3   896m         44%      1266Mi          32%         
+tgcimsi26t06-nodo4   43m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   671m         16%      3517Mi          44%         
+
+11:47:21
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   127m         96Mi            
+file-storage-api-56795bfcdb-x4w45   9m           99Mi            
+mysql-0                             52m          599Mi           
+mysql-1                             19m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   52m          2%       1013Mi          25%         
+tgcimsi26t06-nodo2   62m          3%       1359Mi          34%         
+tgcimsi26t06-nodo3   260m         13%      1267Mi          32%         
+tgcimsi26t06-nodo4   53m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   404m         10%      3520Mi          44%         
+
+11:47:37
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   127m         96Mi            
+file-storage-api-56795bfcdb-x4w45   890m         101Mi           
+mysql-0                             195m         599Mi           
+mysql-1                             19m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   497m         24%      1019Mi          26%         
+tgcimsi26t06-nodo2   1210m        60%      1359Mi          34%         
+tgcimsi26t06-nodo3   1197m        59%      1266Mi          32%         
+tgcimsi26t06-nodo4   51m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   717m         17%      3550Mi          44%         
+
+11:47:52
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   1024m        97Mi            
+file-storage-api-56795bfcdb-x4w45   1120m        101Mi           
+mysql-0                             199m         599Mi           
+mysql-1                             12m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   581m         29%      1020Mi          26%         
+tgcimsi26t06-nodo2   1295m        64%      1357Mi          34%         
+tgcimsi26t06-nodo3   1193m        59%      1265Mi          32%         
+tgcimsi26t06-nodo4   47m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   726m         18%      3550Mi          44%         
+
+11:48:07
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   1021m        97Mi            
+file-storage-api-56795bfcdb-x4w45   1120m        101Mi           
+mysql-0                             199m         599Mi           
+mysql-1                             10m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   585m         29%      1019Mi          26%         
+tgcimsi26t06-nodo2   1272m        63%      1359Mi          34%         
+tgcimsi26t06-nodo3   1200m        60%      1264Mi          32%         
+tgcimsi26t06-nodo4   50m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   755m         18%      3554Mi          44%         
+
+11:48:23
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   1021m        97Mi            
+file-storage-api-56795bfcdb-x4w45   1131m        101Mi           
+mysql-0                             187m         599Mi           
+mysql-1                             10m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   582m         29%      1020Mi          26%         
+tgcimsi26t06-nodo2   1269m        63%      1358Mi          34%         
+tgcimsi26t06-nodo3   1039m        51%      1265Mi          32%         
+tgcimsi26t06-nodo4   47m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   729m         18%      3557Mi          44%         
+
+11:48:38
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   673m         97Mi            
+file-storage-api-56795bfcdb-x4w45   637m         101Mi           
+mysql-0                             105m         599Mi           
+mysql-1                             19m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   164m         8%       1019Mi          26%         
+tgcimsi26t06-nodo2   308m         15%      1360Mi          34%         
+tgcimsi26t06-nodo3   86m          4%       1263Mi          32%         
+tgcimsi26t06-nodo4   49m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   472m         11%      3547Mi          44%         
+
+11:48:54
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   510m         97Mi            
+file-storage-api-56795bfcdb-x4w45   346m         102Mi           
+mysql-0                             115m         599Mi           
+mysql-1                             14m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   605m         30%      1020Mi          26%         
+tgcimsi26t06-nodo2   1268m        63%      1360Mi          34%         
+tgcimsi26t06-nodo3   1001m        50%      1265Mi          32%         
+tgcimsi26t06-nodo4   39m          1%       661Mi           16%         
+tgcimsi26t06-nodo5   729m         18%      3574Mi          45%         
+
+11:49:09
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   1036m        98Mi            
+file-storage-api-56795bfcdb-x4w45   1121m        102Mi           
+mysql-0                             172m         599Mi           
+mysql-1                             6m           555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   597m         29%      1019Mi          26%         
+tgcimsi26t06-nodo2   1268m        63%      1360Mi          34%         
+tgcimsi26t06-nodo3   1192m        59%      1264Mi          32%         
+tgcimsi26t06-nodo4   49m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   690m         17%      3573Mi          45%         
+
+11:49:24
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   1042m        98Mi            
+file-storage-api-56795bfcdb-x4w45   1121m        102Mi           
+mysql-0                             171m         599Mi           
+mysql-1                             8m           555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   604m         30%      1020Mi          26%         
+tgcimsi26t06-nodo2   1268m        63%      1359Mi          34%         
+tgcimsi26t06-nodo3   1180m        59%      1266Mi          32%         
+tgcimsi26t06-nodo4   43m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   707m         17%      3576Mi          45%         
+
+11:49:40
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   1042m        98Mi            
+file-storage-api-56795bfcdb-x4w45   1127m        102Mi           
+mysql-0                             164m         599Mi           
+mysql-1                             6m           555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   590m         29%      1019Mi          26%         
+tgcimsi26t06-nodo2   1177m        58%      1361Mi          34%         
+tgcimsi26t06-nodo3   1163m        58%      1265Mi          32%         
+tgcimsi26t06-nodo4   54m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   690m         17%      3596Mi          45%         
+
+11:49:55
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   836m         97Mi            
+file-storage-api-56795bfcdb-x4w45   670m         102Mi           
+mysql-0                             26m          599Mi           
+mysql-1                             21m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   75m          3%       1019Mi          26%         
+tgcimsi26t06-nodo2   90m          4%       1359Mi          34%         
+tgcimsi26t06-nodo3   297m         14%      1265Mi          32%         
+tgcimsi26t06-nodo4   48m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   417m         10%      3536Mi          44%         
+
+11:50:10
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   393m         97Mi            
+file-storage-api-56795bfcdb-x4w45   554m         102Mi           
+mysql-0                             168m         599Mi           
+mysql-1                             21m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   413m         20%      1019Mi          26%         
+tgcimsi26t06-nodo2   1035m        51%      1361Mi          34%         
+tgcimsi26t06-nodo3   1179m        58%      1266Mi          32%         
+tgcimsi26t06-nodo4   49m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   517m         12%      3586Mi          45%         
+
+11:50:26
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   1055m        97Mi            
+file-storage-api-56795bfcdb-x4w45   1114m        102Mi           
+mysql-0                             164m         599Mi           
+mysql-1                             9m           555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   583m         29%      1020Mi          26%         
+tgcimsi26t06-nodo2   1286m        64%      1361Mi          34%         
+tgcimsi26t06-nodo3   1172m        58%      1267Mi          32%         
+tgcimsi26t06-nodo4   45m          2%       662Mi           16%         
+tgcimsi26t06-nodo5   688m         17%      3589Mi          45%         
+
+11:50:41
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   1036m        97Mi            
+file-storage-api-56795bfcdb-x4w45   1118m        102Mi           
+mysql-0                             177m         599Mi           
+mysql-1                             8m           555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   589m         29%      1019Mi          26%         
+tgcimsi26t06-nodo2   1279m        63%      1361Mi          34%         
+tgcimsi26t06-nodo3   1183m        59%      1266Mi          32%         
+tgcimsi26t06-nodo4   59m          2%       662Mi           16%         
+tgcimsi26t06-nodo5   605m         15%      3588Mi          45%         
+
+11:50:56
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   1017m        97Mi            
+file-storage-api-56795bfcdb-x4w45   1116m        102Mi           
+mysql-0                             186m         599Mi           
+mysql-1                             6m           555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   594m         29%      1020Mi          26%         
+tgcimsi26t06-nodo2   1280m        64%      1361Mi          34%         
+tgcimsi26t06-nodo3   1188m        59%      1267Mi          32%         
+tgcimsi26t06-nodo4   46m          2%       662Mi           16%         
+tgcimsi26t06-nodo5   817m         20%      3599Mi          45%         
+
+11:51:12
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   1017m        97Mi            
+file-storage-api-56795bfcdb-x4w45   373m         99Mi            
+mysql-0                             46m          599Mi           
+mysql-1                             24m          557Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   250m         12%      1017Mi          25%         
+tgcimsi26t06-nodo2   367m         18%      1360Mi          34%         
+tgcimsi26t06-nodo3   124m         6%       1267Mi          32%         
+tgcimsi26t06-nodo4   53m          2%       662Mi           16%         
+tgcimsi26t06-nodo5   420m         10%      3543Mi          44%         
+
+11:51:27
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   8m           94Mi            
+file-storage-api-56795bfcdb-x4w45   9m           99Mi            
+mysql-0                             15m          599Mi           
+mysql-1                             15m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   61m          3%       1017Mi          25%         
+tgcimsi26t06-nodo2   74m          3%       1360Mi          34%         
+tgcimsi26t06-nodo3   82m          4%       1263Mi          32%         
+tgcimsi26t06-nodo4   49m          2%       662Mi           16%         
+tgcimsi26t06-nodo5   299m         7%       3501Mi          44%         
+
+11:51:42
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   9m           94Mi            
+file-storage-api-56795bfcdb-x4w45   8m           99Mi            
+mysql-0                             15m          599Mi           
+mysql-1                             17m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   67m          3%       1018Mi          26%         
+tgcimsi26t06-nodo2   78m          3%       1360Mi          34%         
+tgcimsi26t06-nodo3   77m          3%       1264Mi          32%         
+tgcimsi26t06-nodo4   36m          1%       662Mi           16%         
+tgcimsi26t06-nodo5   392m         9%       3504Mi          44%         
+
+11:51:58
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   9m           94Mi            
+file-storage-api-56795bfcdb-x4w45   8m           99Mi            
+mysql-0                             17m          599Mi           
+mysql-1                             17m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   66m          3%       1017Mi          25%         
+tgcimsi26t06-nodo2   81m          4%       1361Mi          34%         
+tgcimsi26t06-nodo3   81m          4%       1264Mi          32%         
+tgcimsi26t06-nodo4   44m          2%       662Mi           16%         
+tgcimsi26t06-nodo5   286m         7%       3503Mi          44%         
+
+11:52:13
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   7m           94Mi            
+file-storage-api-56795bfcdb-x4w45   8m           99Mi            
+mysql-0                             15m          599Mi           
+mysql-1                             16m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   60m          3%       1018Mi          26%         
+tgcimsi26t06-nodo2   67m          3%       1361Mi          34%         
+tgcimsi26t06-nodo3   69m          3%       1265Mi          32%         
+tgcimsi26t06-nodo4   50m          2%       662Mi           16%         
+tgcimsi26t06-nodo5   462m         11%      3468Mi          43%         
+
+11:52:28
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   8m           94Mi            
+file-storage-api-56795bfcdb-x4w45   7m           99Mi            
+mysql-0                             15m          599Mi           
+mysql-1                             17m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   62m          3%       1018Mi          26%         
+tgcimsi26t06-nodo2   77m          3%       1362Mi          34%         
+tgcimsi26t06-nodo3   75m          3%       1265Mi          32%         
+tgcimsi26t06-nodo4   49m          2%       662Mi           16%         
+tgcimsi26t06-nodo5   305m         7%       3467Mi          43%         
+
+11:52:44
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   9m           94Mi            
+file-storage-api-56795bfcdb-x4w45   8m           99Mi            
+mysql-0                             15m          599Mi           
+mysql-1                             15m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   56m          2%       1019Mi          26%         
+tgcimsi26t06-nodo2   80m          4%       1362Mi          34%         
+tgcimsi26t06-nodo3   81m          4%       1266Mi          32%         
+tgcimsi26t06-nodo4   45m          2%       662Mi           16%         
+tgcimsi26t06-nodo5   445m         11%      3468Mi          43%         
+
+11:52:59
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   10m          94Mi            
+file-storage-api-56795bfcdb-x4w45   7m           99Mi            
+mysql-0                             15m          599Mi           
+mysql-1                             18m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   68m          3%       862Mi           22%         
+tgcimsi26t06-nodo2   78m          3%       1360Mi          34%         
+tgcimsi26t06-nodo3   84m          4%       1266Mi          32%         
+tgcimsi26t06-nodo4   50m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   315m         7%       3468Mi          43%         
+
+11:53:15
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   8m           94Mi            
+file-storage-api-56795bfcdb-x4w45   9m           99Mi            
+mysql-0                             15m          599Mi           
+mysql-1                             16m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   48m          2%       862Mi           22%         
+tgcimsi26t06-nodo2   70m          3%       1359Mi          34%         
+tgcimsi26t06-nodo3   78m          3%       1266Mi          32%         
+tgcimsi26t06-nodo4   42m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   459m         11%      3466Mi          43%         
+
+11:53:30
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   8m           94Mi            
+file-storage-api-56795bfcdb-x4w45   8m           99Mi            
+mysql-0                             16m          599Mi           
+mysql-1                             16m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   58m          2%       862Mi           22%         
+tgcimsi26t06-nodo2   72m          3%       1359Mi          34%         
+tgcimsi26t06-nodo3   72m          3%       1264Mi          32%         
+tgcimsi26t06-nodo4   50m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   300m         7%       3477Mi          43%         
+
+11:53:45
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   8m           94Mi            
+file-storage-api-56795bfcdb-x4w45   8m           99Mi            
+mysql-0                             14m          599Mi           
+mysql-1                             12m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   47m          2%       863Mi           22%         
+tgcimsi26t06-nodo2   69m          3%       1358Mi          34%         
+tgcimsi26t06-nodo3   74m          3%       1266Mi          32%         
+tgcimsi26t06-nodo4   41m          2%       662Mi           16%         
+tgcimsi26t06-nodo5   399m         9%       3480Mi          43%         
+
+11:54:01
+NAME                                CPU(cores)   MEMORY(bytes)   
+file-storage-api-56795bfcdb-cxnpm   8m           94Mi            
+file-storage-api-56795bfcdb-x4w45   9m           99Mi            
+mysql-0                             14m          599Mi           
+mysql-1                             15m          555Mi           
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+tgcimsi26t06-nodo1   54m          2%       863Mi           22%         
+tgcimsi26t06-nodo2   73m          3%       1359Mi          34%         
+tgcimsi26t06-nodo3   79m          3%       1264Mi          32%         
+tgcimsi26t06-nodo4   47m          2%       661Mi           16%         
+tgcimsi26t06-nodo5   313m         7%       3478Mi          43%         
+
