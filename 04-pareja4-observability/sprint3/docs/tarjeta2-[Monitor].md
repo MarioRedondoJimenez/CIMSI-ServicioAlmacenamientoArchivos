@@ -72,24 +72,6 @@ kubectl get servicemonitor -n monitoring | grep blackbox
 helm get values blackbox -n monitoring
 ```
 
-#### Incidencia 1: el objetivo no aparece en `/targets`
-
-**Problema.** El pod estaba en `Running` y el ServiceMonitor creado con
-la etiqueta correcta, pero en `/targets` no aparecía ningún grupo de
-Blackbox.
-
-**Causa.** El operator estaba bloqueado por la `StorageClass` inexistente
-de la Tarjeta 1 (Incidencia 3): mientras no podía actualizar Prometheus,
-tampoco incorporaba ServiceMonitors nuevos a su configuración.
-
-**Solución.** Resolver la incidencia de la Tarjeta 1. A continuación, el
-objetivo `serviceMonitor/monitoring/blackbox-prometheus-blackbox-exporter-haproxy-vip/0`
-apareció activo y `probe_success` pasó a valer 1.
-
-> Que el objetivo aparezca en verde solo indica que Prometheus puede
-> hablar con Blackbox. Que la IP virtual responde lo indica
-> `probe_success = 1`.
-
 ------------------------------------------------------------------------
 
 ## Tarea 3. Dashboard "CIMSI — Disponibilidad"
@@ -112,7 +94,7 @@ kubectl apply -f disponibilidad-dashboard-configmap.yaml
 | Peticiones/s y errores 5xx de la API | Lo que ve la API, para compararlo con lo que ve el usuario |
 | Réplicas de la API activas | Número de réplicas que responden |
 
-#### Incidencia 2: "Tiempo caído en el rango" cambia al cambiar el rango
+#### Incidencia 1: "Tiempo caído en el rango" cambia al cambiar el rango
 
 **Problema.** Con los mismos cortes dentro del rango, el panel daba
 valores distintos según el periodo elegido (por ejemplo, unos 18 s con
@@ -137,7 +119,7 @@ sed -i 's/avg_over_time(probe_success\[\$__range\])/avg_over_time(probe_success[
 kubectl apply -f disponibilidad-dashboard-configmap.yaml
 ```
 
-#### Incidencia 3: la gráfica exagera los cortes cortos
+#### Incidencia 2: la gráfica exagera los cortes cortos
 
 **Problema.** En la gráfica de disponibilidad, un corte de unos 3 s
 aparecía como un bloque de 30 s, y un segundo corte no aparecía.
@@ -154,10 +136,6 @@ sed -i 's/^\(\s*\)"title": "Disponibilidad a lo largo del tiempo (1 = OK, 0 = ca
 sed -i 's/^\(\s*\)"title": "Código HTTP devuelto",/&\n\1"interval": "1s",/' disponibilidad-dashboard-configmap.yaml
 kubectl apply -f disponibilidad-dashboard-configmap.yaml
 ```
-
-Los paneles de cifras ("Disponibilidad" y "Tiempo caído") siempre dan el
-valor exacto; la gráfica solo es fiel si su resolución es suficiente
-para el rango elegido.
 
 ------------------------------------------------------------------------
 
@@ -177,37 +155,6 @@ Se añadió al grupo `servicios` del PrometheusRule `alertas`:
             description: "La IP virtual de HAProxy lleva más de 15 s sin responder a /health."
 ```
 
-#### Incidencia 4: la alerta no aparece en Prometheus
-
-**Problema.** Tras aplicar el archivo, `ServicioNoDisponible` no salía en
-Prometheus → Alerts.
-
-**Causa.** La regla se había añadido en otra copia del archivo, no en la
-del Nodo 5 desde la que se hacen los `apply`. Se comprobó listando las
-reglas que tenía realmente el clúster:
-
-``` bash
-kubectl get prometheusrule -n monitoring -o jsonpath='{range .items[*]}{.metadata.name}{"\n"}{range .spec.groups[*]}{"  "}{.name}{": "}{range .rules[*]}{.alert}{" "}{end}{"\n"}{end}{end}'
-```
-
-**Solución.** Añadir la regla al final del archivo del Nodo 5 (el grupo
-`servicios` es el último), con la misma sangría que las demás, y volver
-a aplicarlo:
-
-``` bash
-grep -n "alert:" alertas.yaml | tail -3
-cat >> alertas.yaml <<'EOF'
-        - alert: ServicioNoDisponible
-          ...
-EOF
-kubectl apply -f alertas.yaml
-```
-
-> En la página Alerts, el `summary` y la `description` muestran las
-> plantillas (`{{ $labels.instance }}`) sin rellenar: esa vista enseña la
-> definición de la regla. Se rellenan por cada alerta concreta en
-> Alertmanager.
-
 ------------------------------------------------------------------------
 
 ## Tarea 5. Validación con una caída real de HAProxy
@@ -226,7 +173,7 @@ Los cortes del *failover* duran unos pocos segundos, así que para la
 prueba se pasó temporalmente a una comprobación por segundo
 (`interval: 1s`, `scrapeTimeout: 900ms`).
 
-#### Incidencia 5: Blackbox comprobaba cada 30 s, no cada 5 s
+#### Incidencia 3: Blackbox comprobaba cada 30 s, no cada 5 s
 
 **Problema.** Al comprobar el intervalo real del ServiceMonitor, era de
 **30 s**, y `count_over_time(probe_success[1m])` daba 2:
@@ -242,9 +189,6 @@ trataba como etiquetas, y el chart usaba su intervalo por defecto, 30 s.
 
 **Solución.** Colocar `interval` y `scrapeTimeout` al nivel de `defaults`,
 corregir la ortografía y aplicar con `helm upgrade ... -f blackbox-values.yaml`.
-
-> Hasta esta corrección, la resolución real de la medición de
-> disponibilidad era de 30 s, no de 5 s.
 
 #### Incidencia 6: el operator descarta el ServiceMonitor
 
