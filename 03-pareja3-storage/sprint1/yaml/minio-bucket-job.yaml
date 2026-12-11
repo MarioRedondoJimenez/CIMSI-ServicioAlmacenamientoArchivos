@@ -1,0 +1,56 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: minio-init-bucket
+  namespace: storage
+spec:
+  backoffLimit: 3
+  activeDeadlineSeconds: 300
+  template:
+    spec:
+      restartPolicy: Never
+      securityContext:
+        fsGroup: 1000
+      volumes:
+        - name: mc-config
+          emptyDir: {}
+      initContainers:
+        - name: configure-minio
+          image: quay.io/minio/aistor/mc:RELEASE.2026-09-19T15-24-59Z
+          command: ["mc"]
+          args:
+            - "--config-dir"
+            - "/mc-config"
+            - "alias"
+            - "set"
+            - "minio"
+            - "http://minio-svc:9000"
+            - "$(MINIO_ROOT_USER)"
+            - "$(MINIO_ROOT_PASSWORD)"
+          env:
+            - name: MINIO_ROOT_USER
+              valueFrom:
+                secretKeyRef:
+                  name: minio-root-credentials
+                  key: MINIO_ROOT_USER
+            - name: MINIO_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: minio-root-credentials
+                  key: MINIO_ROOT_PASSWORD
+          volumeMounts:
+            - name: mc-config
+              mountPath: /mc-config
+      containers:
+        - name: create-bucket
+          image: quay.io/minio/aistor/mc:RELEASE.2026-09-19T15-24-59Z
+          command: ["mc"]
+          args:
+            - "--config-dir"
+            - "/mc-config"
+            - "mb"
+            - "--ignore-existing"
+            - "minio/files"
+          volumeMounts:
+            - name: mc-config
+              mountPath: /mc-config

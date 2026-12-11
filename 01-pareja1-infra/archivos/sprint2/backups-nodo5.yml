@@ -1,0 +1,40 @@
+---
+- name: Preparar directorios y enlaces simbolicos de backup en Nodo 5
+  hosts: obs
+  become: true
+  vars:
+    backup_base_dir: /mnt/data/prometheus/backups
+    backup_quota_gib: 25
+    backup_targets:
+      - name: mysql
+        real_path: /mnt/data/prometheus/backups/mysql
+        link_path: /mnt/backups/mysql
+      - name: minio
+        real_path: /mnt/data/prometheus/backups/minio
+        link_path: /mnt/backups/minio
+
+  tasks:
+    - name: Asegurar que existe el directorio /mnt/backups
+      ansible.builtin.file:
+        path: /mnt/backups
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Crear directorios reales en /mnt/data/prometheus/backups
+      ansible.builtin.file:
+        path: "{{ item.real_path }}"
+        state: directory
+        owner: root
+        group: root
+        mode: "0750"
+      loop: "{{ backup_targets }}"
+
+    - name: Crear enlaces simbolicos en /mnt/backups hacia /mnt/data/prometheus/backups
+      ansible.builtin.file:
+        src: "{{ item.real_path }}"
+        dest: "{{ item.link_path }}"
+        state: link
+        force: true
+      loop: "{{ backup_targets }}"

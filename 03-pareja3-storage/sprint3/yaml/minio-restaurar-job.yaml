@@ -1,0 +1,41 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: minio-restaurar
+  namespace: storage
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      securityContext:
+        supplementalGroups: [3000]
+      nodeSelector:
+        kubernetes.io/hostname: tgcimsi26t06-nodo5
+      volumes:
+        - name: mc-config
+          emptyDir: {}
+        - name: backup
+          hostPath:
+            path: /mnt/backups/minio
+      initContainers:
+        - name: configure-minio
+          image: quay.io/minio/aistor/mc:RELEASE.2026-09-19T15-24-59Z
+          command: ["mc"]
+          args: ["--config-dir", "/mc-config", "alias", "set", "minio", "http://minio-svc:9000", "$(MINIO_ROOT_USER)", "$(MINIO_ROOT_PASSWORD)"]
+          envFrom:
+            - secretRef:
+                name: minio-root-credentials
+          volumeMounts:
+            - name: mc-config
+              mountPath: /mc-config
+      containers:
+        - name: mc
+          image: quay.io/minio/aistor/mc:RELEASE.2026-09-19T15-24-59Z
+          command: ["mc"]
+          args: ["--config-dir", "/mc-config", "mirror", "--overwrite", "/backup/files", "minio/files"]
+          volumeMounts:
+            - name: mc-config
+              mountPath: /mc-config
+            - name: backup
+              mountPath: /backup

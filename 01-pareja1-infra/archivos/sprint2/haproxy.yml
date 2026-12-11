@@ -1,0 +1,62 @@
+---
+- hosts: haproxy
+  name: Despliegue HAProxy en Nodo 1 y Nodo 4
+  become: true
+  vars:
+    haproxy_packages:
+      - haproxy
+    haproxy_config_src: ../files/haproxy.cfg
+    haproxy_config_dest: /etc/haproxy/haproxy.cfg
+
+  tasks:
+    - name: Permitir enlazar la IP virtual aunque el nodo sea backup
+      ansible.posix.sysctl:
+        name: net.ipv4.ip_nonlocal_bind
+        value: "1"
+        state: present
+        reload: true
+
+    - name: Instalar paquetes de HAProxy
+      ansible.builtin.apt:
+        name: "{{ haproxy_packages }}"
+        state: present
+        update_cache: true
+
+    - name: Copiar configuracion de HAProxy validando sintaxis
+      ansible.builtin.copy:
+        src: "{{ haproxy_config_src }}"
+        dest: "{{ haproxy_config_dest }}"
+        owner: root
+        group: root
+        mode: "0644"
+        validate: "haproxy -c -f %s"
+      notify: restart haproxy service
+
+    - name: Iniciar y habilitar servicio HAProxy
+      ansible.builtin.service:
+        name: haproxy
+        state: started
+        enabled: true
+
+    - name: Verificar puerto de estadisticas 8404 en cada balanceador
+      ansible.builtin.wait_for:
+        port: 8404
+        host: "{{ ansible_host }}"
+        timeout: 5
+
+    - name: Verificar conectividad hacia el NodePort 30080 de los workers
+      ansible.builtin.wait_for:
+        port: 30080
+        host: "{{ hostvars[item]['ansible_host'] }}"
+        timeout: 5
+      loop: "{{ groups['app'] }}"
+
+  handlers:
+    - name: restart haproxy service
+      ansible.builtin.service:
+        name: haproxy
+        state: restarted
+        enabled: true
+
+- name: Desplegar Keepalived y VIP
+  ansible.builtin.import_playbook: keepalived.yml

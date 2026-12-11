@@ -1,0 +1,13 @@
+{
+  "modo": "lectura",
+  "replicas": "2-control",
+  "n": 2,
+  "duracion_s": 60,
+  "ops": 9561,
+  "errores": 0,
+  "x": 159.35,
+  "lat_p50_ms": 11.531255,
+  "lat_p95_ms": 18.113525,
+  "lat_p99_ms": 21.8535772,
+  "fecha": "2026-12-11T11:40:24.557Z"
+}

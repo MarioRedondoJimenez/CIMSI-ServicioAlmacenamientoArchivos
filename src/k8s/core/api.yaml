@@ -1,0 +1,115 @@
+# API FastAPI: 3 réplicas en los nodos con role/app=true (nodos 2-4), una por nodo cuando es posible.
+# Se publica fuera del clúster en el NodePort 30080 de cada nodo; el load balancer HAProxy reparte ahí.
+apiVersion: v1
+kind: Service
+metadata:
+  name: file-storage-api
+  namespace: core
+  labels:
+    app.kubernetes.io/name: file-storage-api
+    app.kubernetes.io/part-of: file-storage-service
+spec:
+  # Reparte las peticiones entre las réplicas listas. DNS: file-storage-api.core.svc.cluster.local:8000
+  # Desde fuera (CONTRATO.md): http://<IP de cualquier nodo>:30080
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: file-storage-api
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+      nodePort: 30080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: file-storage-api
+  namespace: core
+  labels:
+    app.kubernetes.io/name: file-storage-api
+    app.kubernetes.io/part-of: file-storage-service
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: file-storage-api
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: file-storage-api
+        app.kubernetes.io/part-of: file-storage-service
+    spec:
+      # Si la imagen está en un registro privado, descomenta y crea el Secret "ghcr" (ver README).
+      # imagePullSecrets:
+      #   - name: ghcr
+      nodeSelector:
+        role/app: "true"
+      # Reparte las réplicas entre nodos; si uno cae, se reubican en los demás.
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: file-storage-api
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: api
+          image: ghcr.io/jvalenzal/cimsi-api:latest
+          imagePullPolicy: Always   # con la etiqueta latest, descarga siempre la última versión
+          # Un proceso por pod: en Kubernetes se escala con réplicas, no con workers.
+          command:
+            - uvicorn
+            - app.main:app
+            - --host=0.0.0.0
+            - --port=8000
+            - --proxy-headers
+            - --forwarded-allow-ips=*
+          envFrom:
+            - configMapRef:
+                name: api-config
+            - secretRef:
+                name: api-secret
+            - secretRef:
+                name: s3-credentials
+          ports:
+            - name: http
+              containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 15
+            failureThreshold: 3
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            # Las subidas se almacenan temporalmente en /tmp antes de enviarse a MinIO.
+            - name: tmp
+              mountPath: /tmp
+          resources:
+            requests:
+              cpu: 100m
+              memory: 192Mi
+            limits:
+              memory: 512Mi
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 1Gi
