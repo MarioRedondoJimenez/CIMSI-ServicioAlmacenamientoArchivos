@@ -13,6 +13,7 @@ spec:
   # DNS interno (CONTRATO.md): mysql-svc.core.svc.cluster.local:3306
   selector:
     app.kubernetes.io/name: mysql
+    statefulset.kubernetes.io/pod-name: mysql-0
   ports:
     - name: mysql
       port: 3306
@@ -28,7 +29,7 @@ metadata:
     app.kubernetes.io/part-of: file-storage-service
 spec:
   serviceName: mysql-svc
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app.kubernetes.io/name: mysql
