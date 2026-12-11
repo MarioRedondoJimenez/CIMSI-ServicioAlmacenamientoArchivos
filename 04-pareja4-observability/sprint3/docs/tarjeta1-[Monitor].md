@@ -225,14 +225,7 @@ kubectl get pv prometheus-nodo5
   en `tgcimsi26t06-nodo5`, en estado `2/2 Running`.
 - El PVC de Prometheus y el PV `prometheus-nodo5` pasan a **`Bound`**.
 - Los logs del operator ya no muestran errores de sincronización.
-
-<!-- 📷 CAPTURA: salida de `kubectl get pvc -n monitoring` y `kubectl get pv prometheus-nodo5` en estado Bound -->
-<!-- Imagen pendiente: ![Volumen de Prometheus en estado Bound](imgs/t1-prometheus-pvc-bound.png) -->
-
-> Al recrearse el pod, Prometheus perdió el histórico que tenía en
-> `EmptyDir`. A partir de este cambio, el histórico se conserva entre
-> reinicios. Gracias a ello, las métricas de los experimentos de fallo
-> del 9 de diciembre se pudieron consultar dos días después.
+- 
 
 **Comprobación:** el PVC está en `Bound` sobre `prometheus-nodo5`, los
 datos se guardan en `/mnt/data/prometheus/tsdb` y el histórico se
