@@ -64,9 +64,6 @@ el error:
 Get "http://10.42.4.15:9000/minio/v2/metrics/bucket": dial tcp 10.42.4.15:9000: connect: connection refused
 ```
 
-<!-- 📷 CAPTURA: /targets con minio/0, minio/1 y minio/2 en DOWN y el error "connection refused" -->
-<!-- Imagen pendiente: ![Objetivos de MinIO caídos](imgs/t3-minio-targets-down.png) -->
-
 Lo primero fue comprobar el estado de MinIO:
 
 ``` bash
@@ -110,9 +107,6 @@ deja pasar el tráfico de las conexiones que ya existían antes de aplicar
 la política. Prometheus siguió usando sus conexiones antiguas hasta que
 su pod se recreó al configurar la persistencia (Tarjeta 1). Las
 conexiones nuevas ya chocaron con la política.
-
-> Un cambio de seguridad puede parecer inocuo durante días y fallar en
-> el primer reinicio de los pods afectados.
 
 ------------------------------------------------------------------------
 
@@ -163,21 +157,7 @@ kubectl run curl-test -n monitoring --rm -it --restart=Never --image=curlimages/
   curl -s -o /dev/null -w "%{http_code}\n" http://minio-svc.storage.svc.cluster.local:9000/minio/health/live
 ```
 
-#### Incidencia 2: el pod de prueba ya existía
-
-**Problema.** El comando falló con
-`Error from server (AlreadyExists): pods "curl-test" already exists`.
-
-**Causa.** Una prueba anterior no había terminado y su pod seguía
-creado.
-
-**Solución.** Borrarlo antes de repetir la prueba:
-
-``` bash
-kubectl delete pod curl-test -n monitoring
-```
-
-#### Incidencia 3: la prueba devuelve `000`
+#### Incidencia 2: la prueba devuelve `000`
 
 **Problema.** Con la política ya aplicada, la prueba devolvió `000`, es
 decir, no llegó a conectar.
@@ -205,13 +185,3 @@ minio_bucket_usage_object_total{bucket="files"}
 
 devuelve datos, por lo que los paneles del bucket del dashboard muestran
 información.
-
-<!-- 📷 CAPTURA: /targets con los tres endpoints de MinIO activos tras aplicar minio-allow-monitoring -->
-<!-- Imagen pendiente: ![Objetivos de MinIO activos](imgs/t3-minio-targets-up.png) -->
-
-### 3.2. Coordinación con la Pareja 3
-
-Se informó a la Pareja 3 de la política creada en su namespace y del
-motivo, para que no la eliminen si modifican la suya. Si en el futuro
-se aplica una `NetworkPolicy` restrictiva en `core`, habrá que hacer lo
-mismo con la API (puerto 8000).
