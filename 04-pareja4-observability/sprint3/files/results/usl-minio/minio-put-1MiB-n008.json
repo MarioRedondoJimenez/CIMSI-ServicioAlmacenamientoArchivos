@@ -1,0 +1,11 @@
+{
+  "modo": "minio-put-1MiB",
+  "replicas": "1",
+  "n": 8,
+  "duracion_s": 18,
+  "ops": 343,
+  "errores": 0,
+  "x": 19.05,
+  "mib_s": 19.05,
+  "fuente": "warp (Pareja 3)"
+}

@@ -1,0 +1,14 @@
+nodeSelector:
+  role.obs: "true"
+
+serviceMonitor:
+  enabled: true
+  defaults:
+    labels:
+      release: monitor
+    interval: 5s
+    scrapeTimeout: 4s
+    module: http_2xx
+  targets:
+    - name: haproxy-vip
+      url: http://192.168.120.160/health
