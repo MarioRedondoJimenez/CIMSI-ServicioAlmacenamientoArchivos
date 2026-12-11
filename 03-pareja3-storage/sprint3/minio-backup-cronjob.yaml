@@ -1,0 +1,71 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: minio-backup
+  namespace: storage
+spec:
+  schedule: "*/15 * * * *"
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata:
+          labels:
+            app: minio-backup
+        spec:
+          restartPolicy: Never
+          securityContext:
+            supplementalGroups: [3000]
+          nodeSelector:
+            kubernetes.io/hostname: tgcimsi26t06-nodo5
+          volumes:
+            - name: mc-config
+              emptyDir: {}
+            - name: backup
+              hostPath:
+                path: /mnt/backups/minio
+          initContainers:
+            - name: configure-minio
+              image: quay.io/minio/aistor/mc:RELEASE.2026-09-19T15-24-59Z
+              command: ["mc"]
+              args: ["--config-dir", "/mc-config", "alias", "set", "minio", "http://minio-svc:9000", "$(MINIO_ROOT_USER)", "$(MINIO_ROOT_PASSWORD)"]
+              env:
+                - name: MINIO_ROOT_USER
+                  valueFrom:
+                    secretKeyRef:
+                      name: minio-root-credentials
+                      key: MINIO_ROOT_USER
+                - name: MINIO_ROOT_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: minio-root-credentials
+                      key: MINIO_ROOT_PASSWORD
+              resources:
+                requests:
+                  memory: "32Mi"
+                  cpu: "50m"
+                limits:
+                  memory: "64Mi"
+                  cpu: "150m"
+              volumeMounts:
+                - name: mc-config
+                  mountPath: /mc-config
+          containers:
+            - name: mirror-bucket
+              image: quay.io/minio/aistor/mc:RELEASE.2026-09-19T15-24-59Z
+              command: ["mc"]
+              args: ["--config-dir", "/mc-config", "mirror", "--overwrite", "minio/files", "/backup/files"]
+              resources:
+                requests:
+                  memory: "32Mi"
+                  cpu: "50m"
+                limits:
+                  memory: "128Mi"
+                  cpu: "300m"
+              volumeMounts:
+                - name: mc-config
+                  mountPath: /mc-config
+                - name: backup
+                  mountPath: /backup
