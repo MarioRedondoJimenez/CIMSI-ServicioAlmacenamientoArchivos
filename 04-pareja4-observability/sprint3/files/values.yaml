@@ -1,0 +1,53 @@
+prometheus:
+  prometheusSpec:
+    nodeSelector:
+      role.obs: "true"
+    serviceMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    retention: 15d
+    retentionSize: "10GB"
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: prometheus-local
+          accessModes: [ReadWriteOnce]
+          resources:
+            requests:
+              storage: 12Gi
+
+alertmanager:
+  alertmanagerSpec:
+    nodeSelector:
+      role.obs: "true"
+
+grafana:
+  nodeSelector:
+    role.obs: "true"
+  persistence:
+    enabled: true
+    size: 2Gi
+
+kube-state-metrics:
+  nodeSelector:
+    role.obs: "true"
+
+prometheusOperator:
+  nodeSelector:
+    role.obs: "true"
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+kubeEtcd:
+  enabled: false
+
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+kubeEtcd:
+  enabled: false

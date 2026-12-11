@@ -1,0 +1,38 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: minio
+  namespace: monitoring
+  labels:
+    release: monitor
+spec:
+  namespaceSelector:
+    matchNames: [storage]
+  selector:
+    matchLabels:
+      app: minio
+  endpoints:
+    - port: api
+      path: /minio/v2/metrics/cluster
+      interval: 30s
+      authorization:
+        type: Bearer
+        credentials:
+          name: minio-prometheus-token
+          key: token
+    - port: api
+      path: /minio/v2/metrics/node
+      interval: 30s
+      authorization:
+        type: Bearer
+        credentials:
+          name: minio-prometheus-token
+          key: token
+    - port: api
+      path: /minio/v2/metrics/bucket
+      interval: 30s
+      authorization:
+        type: Bearer
+        credentials:
+          name: minio-prometheus-token
+          key: token
