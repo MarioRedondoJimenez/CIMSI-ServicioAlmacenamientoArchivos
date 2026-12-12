@@ -1,0 +1,107 @@
+NAMESPACE    LAST SEEN   TYPE      REASON                    OBJECT                                       MESSAGE
+core         53m         Normal    Scheduled                 pod/mysql-backup-29947305-lqdmj              Successfully assigned core/mysql-backup-29947305-lqdmj to tgcimsi26t06-nodo5
+storage      53m         Normal    Scheduled                 pod/minio-backup-29947305-lsww7              Successfully assigned storage/minio-backup-29947305-lsww7 to tgcimsi26t06-nodo5
+storage      38m         Normal    Scheduled                 pod/minio-backup-29947320-zdvwx              Successfully assigned storage/minio-backup-29947320-zdvwx to tgcimsi26t06-nodo5
+core         23m         Normal    Scheduled                 pod/mysql-backup-29947335-tpg28              Successfully assigned core/mysql-backup-29947335-tpg28 to tgcimsi26t06-nodo5
+default      13s         Normal    Starting                  node/tgcimsi26t06-nodo3
+core         38m         Normal    Scheduled                 pod/mysql-backup-29947320-v46xw              Successfully assigned core/mysql-backup-29947320-v46xw to tgcimsi26t06-nodo5
+core         8m13s       Normal    Scheduled                 pod/mysql-backup-29947350-9dlgd              Successfully assigned core/mysql-backup-29947350-9dlgd to tgcimsi26t06-nodo5
+storage      8m13s       Normal    Scheduled                 pod/minio-backup-29947350-dcnn5              Successfully assigned storage/minio-backup-29947350-dcnn5 to tgcimsi26t06-nodo5
+core         25s         Normal    Scheduled                 pod/file-storage-api-56795bfcdb-7bggv        Successfully assigned core/file-storage-api-56795bfcdb-7bggv to tgcimsi26t06-nodo4
+storage      23m         Normal    Scheduled                 pod/minio-backup-29947335-dt4lm              Successfully assigned storage/minio-backup-29947335-dt4lm to tgcimsi26t06-nodo5
+core         53m         Normal    Pulled                    pod/mysql-backup-29947305-lqdmj              Container image "mysql:8.0-debian" already present on machine and can be accessed by the pod
+storage      53m         Normal    Created                   pod/minio-backup-29947305-lsww7              Container created
+storage      53m         Normal    SuccessfulCreate          cronjob/minio-backup                         Created job minio-backup-29947305
+core         53m         Normal    Created                   pod/mysql-backup-29947305-lqdmj              Container created
+core         53m         Normal    Started                   pod/mysql-backup-29947305-lqdmj              Container started
+core         53m         Normal    SuccessfulCreate          job/mysql-backup-29947305                    Created pod: mysql-backup-29947305-lqdmj
+storage      53m         Normal    Started                   pod/minio-backup-29947305-lsww7              Container started
+storage      53m         Normal    Pulled                    pod/minio-backup-29947305-lsww7              Container image "quay.io/minio/aistor/mc:RELEASE.2026-09-19T15-24-59Z" already present on machine and can be accessed by the pod
+core         53m         Normal    SuccessfulCreate          cronjob/mysql-backup                         Created job mysql-backup-29947305
+storage      53m         Normal    SuccessfulCreate          job/minio-backup-29947305                    Created pod: minio-backup-29947305-lsww7
+storage      53m         Normal    Pulled                    pod/minio-backup-29947305-lsww7              Container image "quay.io/minio/aistor/mc:RELEASE.2026-09-19T15-24-59Z" already present on machine and can be accessed by the pod
+storage      53m         Normal    Created                   pod/minio-backup-29947305-lsww7              Container created
+storage      53m         Normal    Started                   pod/minio-backup-29947305-lsww7              Container started
+storage      53m         Normal    SuccessfulDelete          cronjob/minio-backup                         Deleted job minio-backup-29947275
+storage      53m         Normal    Completed                 job/minio-backup-29947305                    Job completed
+storage      53m         Normal    SawCompletedJob           cronjob/minio-backup                         Saw completed job: minio-backup-29947305, condition: Complete
+core         52m         Normal    SuccessfulDelete          cronjob/mysql-backup                         Deleted job mysql-backup-29947275
+core         52m         Normal    SawCompletedJob           cronjob/mysql-backup                         Saw completed job: mysql-backup-29947305, condition: Complete
+core         52m         Normal    Completed                 job/mysql-backup-29947305                    Job completed
+core         38m         Normal    Pulled                    pod/mysql-backup-29947320-v46xw              Container image "mysql:8.0-debian" already present on machine and can be accessed by the pod
+core         38m         Normal    Created                   pod/mysql-backup-29947320-v46xw              Container created
+storage      38m         Normal    Pulled                    pod/minio-backup-29947320-zdvwx              Container image "quay.io/minio/aistor/mc:RELEASE.2026-09-19T15-24-59Z" already present on machine and can be accessed by the pod
+storage      38m         Normal    SuccessfulCreate          cronjob/minio-backup                         Created job minio-backup-29947320
+storage      38m         Normal    SuccessfulCreate          job/minio-backup-29947320                    Created pod: minio-backup-29947320-zdvwx
+storage      38m         Normal    Started                   pod/minio-backup-29947320-zdvwx              Container started
+core         38m         Normal    SuccessfulCreate          job/mysql-backup-29947320                    Created pod: mysql-backup-29947320-v46xw
+core         38m         Normal    Started                   pod/mysql-backup-29947320-v46xw              Container started
+storage      38m         Normal    Created                   pod/minio-backup-29947320-zdvwx              Container created
+core         38m         Normal    SuccessfulCreate          cronjob/mysql-backup                         Created job mysql-backup-29947320
+storage      38m         Normal    Pulled                    pod/minio-backup-29947320-zdvwx              Container image "quay.io/minio/aistor/mc:RELEASE.2026-09-19T15-24-59Z" already present on machine and can be accessed by the pod
+storage      38m         Normal    Created                   pod/minio-backup-29947320-zdvwx              Container created
+storage      38m         Normal    Started                   pod/minio-backup-29947320-zdvwx              Container started
+storage      38m         Normal    Completed                 job/minio-backup-29947320                    Job completed
+storage      38m         Normal    SuccessfulDelete          cronjob/minio-backup                         Deleted job minio-backup-29947290
+storage      38m         Normal    SawCompletedJob           cronjob/minio-backup                         Saw completed job: minio-backup-29947320, condition: Complete
+core         37m         Normal    SawCompletedJob           cronjob/mysql-backup                         Saw completed job: mysql-backup-29947320, condition: Complete
+core         37m         Normal    SuccessfulDelete          cronjob/mysql-backup                         Deleted job mysql-backup-29947290
+core         37m         Normal    Completed                 job/mysql-backup-29947320                    Job completed
+storage      23m         Normal    Started                   pod/minio-backup-29947335-dt4lm              Container started
+storage      23m         Normal    Created                   pod/minio-backup-29947335-dt4lm              Container created
+core         23m         Normal    SuccessfulCreate          cronjob/mysql-backup                         Created job mysql-backup-29947335
+core         23m         Normal    Started                   pod/mysql-backup-29947335-tpg28              Container started
+storage      23m         Normal    SuccessfulCreate          cronjob/minio-backup                         Created job minio-backup-29947335
+core         23m         Normal    Created                   pod/mysql-backup-29947335-tpg28              Container created
+storage      23m         Normal    SuccessfulCreate          job/minio-backup-29947335                    Created pod: minio-backup-29947335-dt4lm
+core         23m         Normal    Pulled                    pod/mysql-backup-29947335-tpg28              Container image "mysql:8.0-debian" already present on machine and can be accessed by the pod
+storage      23m         Normal    Pulled                    pod/minio-backup-29947335-dt4lm              Container image "quay.io/minio/aistor/mc:RELEASE.2026-09-19T15-24-59Z" already present on machine and can be accessed by the pod
+core         23m         Normal    SuccessfulCreate          job/mysql-backup-29947335                    Created pod: mysql-backup-29947335-tpg28
+storage      23m         Normal    Pulled                    pod/minio-backup-29947335-dt4lm              Container image "quay.io/minio/aistor/mc:RELEASE.2026-09-19T15-24-59Z" already present on machine and can be accessed by the pod
+storage      23m         Normal    Created                   pod/minio-backup-29947335-dt4lm              Container created
+storage      23m         Normal    Started                   pod/minio-backup-29947335-dt4lm              Container started
+storage      23m         Normal    Completed                 job/minio-backup-29947335                    Job completed
+storage      23m         Normal    SuccessfulDelete          cronjob/minio-backup                         Deleted job minio-backup-29947305
+storage      23m         Normal    SawCompletedJob           cronjob/minio-backup                         Saw completed job: minio-backup-29947335, condition: Complete
+core         22m         Normal    SuccessfulDelete          cronjob/mysql-backup                         Deleted job mysql-backup-29947305
+core         22m         Normal    Completed                 job/mysql-backup-29947335                    Job completed
+core         22m         Normal    SawCompletedJob           cronjob/mysql-backup                         Saw completed job: mysql-backup-29947335, condition: Complete
+storage      8m13s       Normal    Created                   pod/minio-backup-29947350-dcnn5              Container created
+core         8m13s       Normal    Pulled                    pod/mysql-backup-29947350-9dlgd              Container image "mysql:8.0-debian" already present on machine and can be accessed by the pod
+core         8m13s       Normal    Created                   pod/mysql-backup-29947350-9dlgd              Container created
+storage      8m13s       Normal    SuccessfulCreate          cronjob/minio-backup                         Created job minio-backup-29947350
+core         8m13s       Normal    SuccessfulCreate          job/mysql-backup-29947350                    Created pod: mysql-backup-29947350-9dlgd
+core         8m13s       Normal    Started                   pod/mysql-backup-29947350-9dlgd              Container started
+core         8m13s       Normal    SuccessfulCreate          cronjob/mysql-backup                         Created job mysql-backup-29947350
+storage      8m13s       Normal    SuccessfulCreate          job/minio-backup-29947350                    Created pod: minio-backup-29947350-dcnn5
+storage      8m13s       Normal    Pulled                    pod/minio-backup-29947350-dcnn5              Container image "quay.io/minio/aistor/mc:RELEASE.2026-09-19T15-24-59Z" already present on machine and can be accessed by the pod
+storage      8m13s       Normal    Started                   pod/minio-backup-29947350-dcnn5              Container started
+storage      8m9s        Normal    Created                   pod/minio-backup-29947350-dcnn5              Container created
+storage      8m9s        Normal    Started                   pod/minio-backup-29947350-dcnn5              Container started
+storage      8m9s        Normal    Pulled                    pod/minio-backup-29947350-dcnn5              Container image "quay.io/minio/aistor/mc:RELEASE.2026-09-19T15-24-59Z" already present on machine and can be accessed by the pod
+storage      8m5s        Normal    SuccessfulDelete          cronjob/minio-backup                         Deleted job minio-backup-29947320
+storage      8m5s        Normal    SawCompletedJob           cronjob/minio-backup                         Saw completed job: minio-backup-29947350, condition: Complete
+storage      8m5s        Normal    Completed                 job/minio-backup-29947350                    Job completed
+core         7m55s       Normal    SawCompletedJob           cronjob/mysql-backup                         Saw completed job: mysql-backup-29947350, condition: Complete
+core         7m55s       Normal    SuccessfulDelete          cronjob/mysql-backup                         Deleted job mysql-backup-29947320
+core         7m55s       Normal    Completed                 job/mysql-backup-29947350                    Job completed
+core         5m26s       Warning   NodeNotReady              pod/file-storage-api-56795bfcdb-k99h5        Node is not ready
+default      5m26s       Normal    NodeNotReady              node/tgcimsi26t06-nodo3                      Node tgcimsi26t06-nodo3 status is now: NodeNotReady
+monitoring   5m26s       Warning   NodeNotReady              pod/monitor-prometheus-node-exporter-89dhj   Node is not ready
+core         26s         Normal    TaintManagerEviction      pod/file-storage-api-56795bfcdb-k99h5        Marking for deletion Pod core/file-storage-api-56795bfcdb-k99h5
+storage      26s         Normal    TaintManagerEviction      pod/minio-init-bucket-6bznc                  Marking for deletion Pod storage/minio-init-bucket-6bznc
+core         25s         Normal    Pulling                   pod/file-storage-api-56795bfcdb-7bggv        Pulling image "ghcr.io/jvalenzal/cimsi-api:latest"
+core         25s         Normal    SuccessfulCreate          replicaset/file-storage-api-56795bfcdb       Created pod: file-storage-api-56795bfcdb-7bggv
+core         24s         Normal    Started                   pod/file-storage-api-56795bfcdb-7bggv        Container started
+core         24s         Normal    Created                   pod/file-storage-api-56795bfcdb-7bggv        Container created
+core         24s         Normal    Pulled                    pod/file-storage-api-56795bfcdb-7bggv        Successfully pulled image "ghcr.io/jvalenzal/cimsi-api:latest" in 869ms (869ms including waiting). Image size: 96530020 bytes.
+core         22s         Warning   Unhealthy                 pod/file-storage-api-56795bfcdb-7bggv        Readiness probe failed: Get "http://10.42.2.21:8000/health": dial tcp 10.42.2.21:8000: connect: connection refused
+default      14s         Normal    CertificateExpirationOK   node/tgcimsi26t06-nodo3                      Node and Certificate Authority certificates managed by k3s are OK
+default      12s         Normal    NodeHasNoDiskPressure     node/tgcimsi26t06-nodo3                      Node tgcimsi26t06-nodo3 status is now: NodeHasNoDiskPressure
+default      12s         Normal    NodeHasSufficientPID      node/tgcimsi26t06-nodo3                      Node tgcimsi26t06-nodo3 status is now: NodeHasSufficientPID
+default      12s         Normal    NodeHasSufficientMemory   node/tgcimsi26t06-nodo3                      Node tgcimsi26t06-nodo3 status is now: NodeHasSufficientMemory
+default      12s         Normal    NodeAllocatableEnforced   node/tgcimsi26t06-nodo3                      Updated Node Allocatable limit across pods
+default      12s         Normal    Starting                  node/tgcimsi26t06-nodo3                      Starting kubelet.
+default      12s         Normal    NodeReady                 node/tgcimsi26t06-nodo3                      Node tgcimsi26t06-nodo3 status is now: NodeReady
+core         11s         Normal    Killing                   pod/file-storage-api-56795bfcdb-k99h5        Stopping container api
+core         11s         Warning   FailedMount               pod/file-storage-api-56795bfcdb-k99h5        MountVolume.SetUp failed for volume "kube-api-access-xk4wx" : object "core"/"kube-root-ca.crt" not registered
