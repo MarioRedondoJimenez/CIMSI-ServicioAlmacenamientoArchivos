@@ -1,0 +1,175 @@
+NAMESPACE    LAST SEEN   TYPE      REASON                    OBJECT                                       MESSAGE
+core         41m         Normal    Scheduled                 pod/mysql-backup-29947365-hw2cn              Successfully assigned core/mysql-backup-29947365-hw2cn to tgcimsi26t06-nodo5
+storage      11m         Normal    Scheduled                 pod/minio-backup-29947395-xlw5v              Successfully assigned storage/minio-backup-29947395-xlw5v to tgcimsi26t06-nodo5
+core         56m         Normal    Scheduled                 pod/mysql-backup-29947350-9dlgd              Successfully assigned core/mysql-backup-29947350-9dlgd to tgcimsi26t06-nodo5
+core         11m         Normal    Scheduled                 pod/mysql-backup-29947395-4cc6k              Successfully assigned core/mysql-backup-29947395-4cc6k to tgcimsi26t06-nodo5
+storage      26m         Normal    Scheduled                 pod/minio-backup-29947380-f4m5d              Successfully assigned storage/minio-backup-29947380-f4m5d to tgcimsi26t06-nodo5
+default      13s         Normal    Starting                  node/tgcimsi26t06-nodo3
+core         2m          Normal    Scheduled                 pod/file-storage-api-6c855d5d56-xt55l        Successfully assigned core/file-storage-api-6c855d5d56-xt55l to tgcimsi26t06-nodo4
+default      48m         Normal    Starting                  node/tgcimsi26t06-nodo3
+core         2m          Normal    Scheduled                 pod/file-storage-api-6c855d5d56-gpwt5        Successfully assigned core/file-storage-api-6c855d5d56-gpwt5 to tgcimsi26t06-nodo4
+default      116s        Normal    Starting                  node/tgcimsi26t06-nodo3
+storage      56m         Normal    Scheduled                 pod/minio-backup-29947350-dcnn5              Successfully assigned storage/minio-backup-29947350-dcnn5 to tgcimsi26t06-nodo5
+core         113s        Normal    Scheduled                 pod/file-storage-api-6c855d5d56-gsqn2        Successfully assigned core/file-storage-api-6c855d5d56-gsqn2 to tgcimsi26t06-nodo3
+core         48m         Normal    Scheduled                 pod/file-storage-api-56795bfcdb-7bggv        Successfully assigned core/file-storage-api-56795bfcdb-7bggv to tgcimsi26t06-nodo4
+storage      27m         Normal    Scheduled                 pod/warp-benchmark-z6lls                     Successfully assigned storage/warp-benchmark-z6lls to tgcimsi26t06-nodo5
+storage      41m         Normal    Scheduled                 pod/minio-backup-29947365-kvsdk              Successfully assigned storage/minio-backup-29947365-kvsdk to tgcimsi26t06-nodo5
+core         26m         Normal    Scheduled                 pod/mysql-backup-29947380-m5hvs              Successfully assigned core/mysql-backup-29947380-m5hvs to tgcimsi26t06-nodo5
+core         23s         Normal    Scheduled                 pod/file-storage-api-6c855d5d56-fv44s        Successfully assigned core/file-storage-api-6c855d5d56-fv44s to tgcimsi26t06-nodo1
+core         56m         Normal    SuccessfulCreate          job/mysql-backup-29947350                    Created pod: mysql-backup-29947350-9dlgd
+core         56m         Normal    Pulled                    pod/mysql-backup-29947350-9dlgd              Container image "mysql:8.0-debian" already present on machine and can be accessed by the pod
+core         56m         Normal    SuccessfulCreate          cronjob/mysql-backup                         Created job mysql-backup-29947350
+core         56m         Normal    Started                   pod/mysql-backup-29947350-9dlgd              Container started
+core         56m         Normal    Created                   pod/mysql-backup-29947350-9dlgd              Container created
+storage      56m         Normal    Pulled                    pod/minio-backup-29947350-dcnn5              Container image "quay.io/minio/aistor/mc:RELEASE.2026-09-19T15-24-59Z" already present on machine and can be accessed by the pod
+storage      56m         Normal    Created                   pod/minio-backup-29947350-dcnn5              Container created
+storage      56m         Normal    Started                   pod/minio-backup-29947350-dcnn5              Container started
+storage      56m         Normal    SuccessfulCreate          job/minio-backup-29947350                    Created pod: minio-backup-29947350-dcnn5
+storage      56m         Normal    SuccessfulCreate          cronjob/minio-backup                         Created job minio-backup-29947350
+storage      55m         Normal    Pulled                    pod/minio-backup-29947350-dcnn5              Container image "quay.io/minio/aistor/mc:RELEASE.2026-09-19T15-24-59Z" already present on machine and can be accessed by the pod
+storage      55m         Normal    Created                   pod/minio-backup-29947350-dcnn5              Container created
+storage      55m         Normal    Started                   pod/minio-backup-29947350-dcnn5              Container started
+storage      55m         Normal    SawCompletedJob           cronjob/minio-backup                         Saw completed job: minio-backup-29947350, condition: Complete
+storage      55m         Normal    Completed                 job/minio-backup-29947350                    Job completed
+storage      55m         Normal    SuccessfulDelete          cronjob/minio-backup                         Deleted job minio-backup-29947320
+core         55m         Normal    SawCompletedJob           cronjob/mysql-backup                         Saw completed job: mysql-backup-29947350, condition: Complete
+core         55m         Normal    SuccessfulDelete          cronjob/mysql-backup                         Deleted job mysql-backup-29947320
+core         55m         Normal    Completed                 job/mysql-backup-29947350                    Job completed
+core         53m         Warning   NodeNotReady              pod/file-storage-api-56795bfcdb-k99h5        Node is not ready
+core         48m         Normal    TaintManagerEviction      pod/file-storage-api-56795bfcdb-k99h5        Marking for deletion Pod core/file-storage-api-56795bfcdb-k99h5
+storage      48m         Normal    TaintManagerEviction      pod/minio-init-bucket-6bznc                  Marking for deletion Pod storage/minio-init-bucket-6bznc
+core         48m         Normal    SuccessfulCreate          replicaset/file-storage-api-56795bfcdb       Created pod: file-storage-api-56795bfcdb-7bggv
+core         48m         Normal    Pulling                   pod/file-storage-api-56795bfcdb-7bggv        Pulling image "ghcr.io/jvalenzal/cimsi-api:latest"
+core         48m         Normal    Started                   pod/file-storage-api-56795bfcdb-7bggv        Container started
+core         48m         Normal    Created                   pod/file-storage-api-56795bfcdb-7bggv        Container created
+core         48m         Normal    Pulled                    pod/file-storage-api-56795bfcdb-7bggv        Successfully pulled image "ghcr.io/jvalenzal/cimsi-api:latest" in 869ms (869ms including waiting). Image size: 96530020 bytes.
+core         48m         Warning   Unhealthy                 pod/file-storage-api-56795bfcdb-7bggv        Readiness probe failed: Get "http://10.42.2.21:8000/health": dial tcp 10.42.2.21:8000: connect: connection refused
+default      48m         Normal    CertificateExpirationOK   node/tgcimsi26t06-nodo3                      Node and Certificate Authority certificates managed by k3s are OK
+default      48m         Normal    NodeHasSufficientMemory   node/tgcimsi26t06-nodo3                      Node tgcimsi26t06-nodo3 status is now: NodeHasSufficientMemory
+default      48m         Normal    Starting                  node/tgcimsi26t06-nodo3                      Starting kubelet.
+default      48m         Normal    NodeAllocatableEnforced   node/tgcimsi26t06-nodo3                      Updated Node Allocatable limit across pods
+default      48m         Normal    NodeHasNoDiskPressure     node/tgcimsi26t06-nodo3                      Node tgcimsi26t06-nodo3 status is now: NodeHasNoDiskPressure
+default      48m         Normal    NodeHasSufficientPID      node/tgcimsi26t06-nodo3                      Node tgcimsi26t06-nodo3 status is now: NodeHasSufficientPID
+default      48m         Normal    NodeReady                 node/tgcimsi26t06-nodo3                      Node tgcimsi26t06-nodo3 status is now: NodeReady
+core         48m         Normal    Killing                   pod/file-storage-api-56795bfcdb-k99h5        Stopping container api
+core         48m         Warning   FailedMount               pod/file-storage-api-56795bfcdb-k99h5        MountVolume.SetUp failed for volume "kube-api-access-xk4wx" : object "core"/"kube-root-ca.crt" not registered
+core         41m         Normal    Pulled                    pod/mysql-backup-29947365-hw2cn              Container image "mysql:8.0-debian" already present on machine and can be accessed by the pod
+core         41m         Normal    SuccessfulCreate          cronjob/mysql-backup                         Created job mysql-backup-29947365
+storage      41m         Normal    SuccessfulCreate          cronjob/minio-backup                         Created job minio-backup-29947365
+storage      41m         Normal    SuccessfulCreate          job/minio-backup-29947365                    Created pod: minio-backup-29947365-kvsdk
+storage      41m         Normal    Pulled                    pod/minio-backup-29947365-kvsdk              Container image "quay.io/minio/aistor/mc:RELEASE.2026-09-19T15-24-59Z" already present on machine and can be accessed by the pod
+storage      41m         Normal    Started                   pod/minio-backup-29947365-kvsdk              Container started
+core         41m         Normal    Created                   pod/mysql-backup-29947365-hw2cn              Container created
+core         41m         Normal    Started                   pod/mysql-backup-29947365-hw2cn              Container started
+core         41m         Normal    SuccessfulCreate          job/mysql-backup-29947365                    Created pod: mysql-backup-29947365-hw2cn
+storage      41m         Normal    Created                   pod/minio-backup-29947365-kvsdk              Container created
+storage      40m         Normal    Started                   pod/minio-backup-29947365-kvsdk              Container started
+storage      40m         Normal    Created                   pod/minio-backup-29947365-kvsdk              Container created
+storage      40m         Normal    Pulled                    pod/minio-backup-29947365-kvsdk              Container image "quay.io/minio/aistor/mc:RELEASE.2026-09-19T15-24-59Z" already present on machine and can be accessed by the pod
+storage      40m         Normal    SawCompletedJob           cronjob/minio-backup                         Saw completed job: minio-backup-29947365, condition: Complete
+storage      40m         Normal    SuccessfulDelete          cronjob/minio-backup                         Deleted job minio-backup-29947335
+storage      40m         Normal    Completed                 job/minio-backup-29947365                    Job completed
+core         40m         Normal    Completed                 job/mysql-backup-29947365                    Job completed
+core         40m         Normal    SawCompletedJob           cronjob/mysql-backup                         Saw completed job: mysql-backup-29947365, condition: Complete
+core         40m         Normal    SuccessfulDelete          cronjob/mysql-backup                         Deleted job mysql-backup-29947335
+storage      27m         Normal    SuccessfulCreate          job/warp-benchmark                           Created pod: warp-benchmark-z6lls
+storage      27m         Normal    Pulling                   pod/warp-benchmark-z6lls                     Pulling image "alpine:3.20"
+storage      27m         Normal    Started                   pod/warp-benchmark-z6lls                     Container started
+storage      27m         Normal    Created                   pod/warp-benchmark-z6lls                     Container created
+storage      27m         Normal    Pulled                    pod/warp-benchmark-z6lls                     Successfully pulled image "alpine:3.20" in 2.378s (2.378s including waiting). Image size: 3641182 bytes.
+storage      26m         Normal    SuccessfulCreate          job/minio-backup-29947380                    Created pod: minio-backup-29947380-f4m5d
+storage      26m         Normal    Created                   pod/minio-backup-29947380-f4m5d              Container created
+core         26m         Normal    Pulled                    pod/mysql-backup-29947380-m5hvs              Container image "mysql:8.0-debian" already present on machine and can be accessed by the pod
+core         26m         Normal    Created                   pod/mysql-backup-29947380-m5hvs              Container created
+core         26m         Normal    Started                   pod/mysql-backup-29947380-m5hvs              Container started
+core         26m         Normal    SuccessfulCreate          job/mysql-backup-29947380                    Created pod: mysql-backup-29947380-m5hvs
+storage      26m         Normal    Started                   pod/minio-backup-29947380-f4m5d              Container started
+core         26m         Normal    SuccessfulCreate          cronjob/mysql-backup                         Created job mysql-backup-29947380
+storage      26m         Normal    SuccessfulCreate          cronjob/minio-backup                         Created job minio-backup-29947380
+storage      26m         Normal    Pulled                    pod/minio-backup-29947380-f4m5d              Container image "quay.io/minio/aistor/mc:RELEASE.2026-09-19T15-24-59Z" already present on machine and can be accessed by the pod
+storage      26m         Normal    Created                   pod/minio-backup-29947380-f4m5d              Container created
+storage      26m         Normal    Pulled                    pod/minio-backup-29947380-f4m5d              Container image "quay.io/minio/aistor/mc:RELEASE.2026-09-19T15-24-59Z" already present on machine and can be accessed by the pod
+storage      25m         Normal    Started                   pod/minio-backup-29947380-f4m5d              Container started
+storage      25m         Normal    SawCompletedJob           cronjob/minio-backup                         Saw completed job: minio-backup-29947380, condition: Complete
+storage      25m         Normal    SuccessfulDelete          cronjob/minio-backup                         Deleted job minio-backup-29947350
+storage      25m         Normal    Completed                 job/minio-backup-29947380                    Job completed
+core         25m         Normal    SuccessfulDelete          cronjob/mysql-backup                         Deleted job mysql-backup-29947350
+core         25m         Normal    SawCompletedJob           cronjob/mysql-backup                         Saw completed job: mysql-backup-29947380, condition: Complete
+core         25m         Normal    Completed                 job/mysql-backup-29947380                    Job completed
+storage      17m         Normal    Completed                 job/warp-benchmark                           Job completed
+storage      11m         Normal    SuccessfulCreate          cronjob/minio-backup                         Created job minio-backup-29947395
+core         11m         Normal    Started                   pod/mysql-backup-29947395-4cc6k              Container started
+storage      11m         Normal    Pulled                    pod/minio-backup-29947395-xlw5v              Container image "quay.io/minio/aistor/mc:RELEASE.2026-09-19T15-24-59Z" already present on machine and can be accessed by the pod
+core         11m         Normal    Pulled                    pod/mysql-backup-29947395-4cc6k              Container image "mysql:8.0-debian" already present on machine and can be accessed by the pod
+core         11m         Normal    SuccessfulCreate          cronjob/mysql-backup                         Created job mysql-backup-29947395
+storage      11m         Normal    Created                   pod/minio-backup-29947395-xlw5v              Container created
+core         11m         Normal    SuccessfulCreate          job/mysql-backup-29947395                    Created pod: mysql-backup-29947395-4cc6k
+core         11m         Normal    Created                   pod/mysql-backup-29947395-4cc6k              Container created
+storage      11m         Normal    Started                   pod/minio-backup-29947395-xlw5v              Container started
+storage      11m         Normal    SuccessfulCreate          job/minio-backup-29947395                    Created pod: minio-backup-29947395-xlw5v
+storage      10m         Normal    Created                   pod/minio-backup-29947395-xlw5v              Container created
+storage      10m         Normal    Started                   pod/minio-backup-29947395-xlw5v              Container started
+storage      10m         Normal    Pulled                    pod/minio-backup-29947395-xlw5v              Container image "quay.io/minio/aistor/mc:RELEASE.2026-09-19T15-24-59Z" already present on machine and can be accessed by the pod
+storage      10m         Normal    SawCompletedJob           cronjob/minio-backup                         Saw completed job: minio-backup-29947395, condition: Complete
+storage      10m         Normal    Completed                 job/minio-backup-29947395                    Job completed
+storage      10m         Normal    SuccessfulDelete          cronjob/minio-backup                         Deleted job minio-backup-29947365
+core         10m         Normal    Completed                 job/mysql-backup-29947395                    Job completed
+core         10m         Normal    SawCompletedJob           cronjob/mysql-backup                         Saw completed job: mysql-backup-29947395, condition: Complete
+core         10m         Normal    SuccessfulDelete          cronjob/mysql-backup                         Deleted job mysql-backup-29947365
+core         2m1s        Normal    SuccessfulDelete          replicaset/file-storage-api-56795bfcdb       Deleted pod: file-storage-api-56795bfcdb-7bggv
+core         2m1s        Normal    SuccessfulCreate          replicaset/file-storage-api-6c855d5d56       Created pod: file-storage-api-6c855d5d56-gpwt5
+core         2m1s        Normal    ScalingReplicaSet         deployment/file-storage-api                  Scaled up replica set file-storage-api-6c855d5d56 from 1 to 2
+core         2m1s        Normal    Killing                   pod/file-storage-api-56795bfcdb-7bggv        Stopping container api
+core         2m1s        Normal    SuccessfulCreate          replicaset/file-storage-api-6c855d5d56       Created pod: file-storage-api-6c855d5d56-xt55l
+core         2m1s        Normal    ScalingReplicaSet         deployment/file-storage-api                  Scaled up replica set file-storage-api-6c855d5d56 from 0 to 1
+core         2m1s        Normal    ScalingReplicaSet         deployment/file-storage-api                  Scaled down replica set file-storage-api-56795bfcdb from 3 to 2
+core         2m          Normal    Pulling                   pod/file-storage-api-6c855d5d56-xt55l        Pulling image "ghcr.io/jvalenzal/cimsi-api:latest"
+core         2m          Normal    Pulling                   pod/file-storage-api-6c855d5d56-gpwt5        Pulling image "ghcr.io/jvalenzal/cimsi-api:latest"
+core         119s        Warning   Unhealthy                 pod/file-storage-api-6c855d5d56-xt55l        Readiness probe failed: Get "http://10.42.2.23:8000/health": dial tcp 10.42.2.23:8000: connect: connection refused
+core         119s        Normal    Started                   pod/file-storage-api-6c855d5d56-xt55l        Container started
+core         119s        Normal    Started                   pod/file-storage-api-6c855d5d56-gpwt5        Container started
+core         119s        Normal    Created                   pod/file-storage-api-6c855d5d56-gpwt5        Container created
+core         119s        Normal    Pulled                    pod/file-storage-api-6c855d5d56-gpwt5        Successfully pulled image "ghcr.io/jvalenzal/cimsi-api:latest" in 897ms (897ms including waiting). Image size: 96530020 bytes.
+core         119s        Normal    Pulled                    pod/file-storage-api-6c855d5d56-xt55l        Successfully pulled image "ghcr.io/jvalenzal/cimsi-api:latest" in 835ms (835ms including waiting). Image size: 96530020 bytes.
+core         119s        Normal    Created                   pod/file-storage-api-6c855d5d56-xt55l        Container created
+core         118s        Warning   Unhealthy                 pod/file-storage-api-6c855d5d56-gpwt5        Readiness probe failed: Get "http://10.42.2.22:8000/health": dial tcp 10.42.2.22:8000: connect: connection refused
+default      117s        Normal    CertificateExpirationOK   node/tgcimsi26t06-nodo3                      Node and Certificate Authority certificates managed by k3s are OK
+default      116s        Normal    NodeAllocatableEnforced   node/tgcimsi26t06-nodo3                      Updated Node Allocatable limit across pods
+default      116s        Warning   InvalidDiskCapacity       node/tgcimsi26t06-nodo3                      invalid capacity 0 on image filesystem
+default      116s        Normal    NodeReady                 node/tgcimsi26t06-nodo3                      Node tgcimsi26t06-nodo3 status is now: NodeReady
+default      116s        Normal    Starting                  node/tgcimsi26t06-nodo3                      Starting kubelet.
+default      115s        Normal    NodeHasNoDiskPressure     node/tgcimsi26t06-nodo3                      Node tgcimsi26t06-nodo3 status is now: NodeHasNoDiskPressure
+default      115s        Normal    NodeHasSufficientMemory   node/tgcimsi26t06-nodo3                      Node tgcimsi26t06-nodo3 status is now: NodeHasSufficientMemory
+default      115s        Normal    NodeHasSufficientPID      node/tgcimsi26t06-nodo3                      Node tgcimsi26t06-nodo3 status is now: NodeHasSufficientPID
+core         114s        Normal    SuccessfulDelete          replicaset/file-storage-api-56795bfcdb       Deleted pod: file-storage-api-56795bfcdb-6mr64
+core         114s        Normal    Killing                   pod/file-storage-api-56795bfcdb-6mr64        Stopping container api
+core         114s        Normal    SuccessfulCreate          replicaset/file-storage-api-6c855d5d56       Created pod: file-storage-api-6c855d5d56-gsqn2
+core         114s        Normal    ScalingReplicaSet         deployment/file-storage-api                  Scaled up replica set file-storage-api-6c855d5d56 from 2 to 3
+core         114s        Normal    ScalingReplicaSet         deployment/file-storage-api                  Scaled down replica set file-storage-api-56795bfcdb from 2 to 1
+core         113s        Normal    Pulling                   pod/file-storage-api-6c855d5d56-gsqn2        Pulling image "ghcr.io/jvalenzal/cimsi-api:latest"
+core         113s        Normal    ScalingReplicaSet         deployment/file-storage-api                  Scaled down replica set file-storage-api-56795bfcdb from 1 to 0
+core         113s        Normal    Killing                   pod/file-storage-api-56795bfcdb-drdbj        Stopping container api
+core         113s        Normal    SuccessfulDelete          replicaset/file-storage-api-56795bfcdb       Deleted pod: file-storage-api-56795bfcdb-drdbj
+core         112s        Normal    Pulled                    pod/file-storage-api-6c855d5d56-gsqn2        Successfully pulled image "ghcr.io/jvalenzal/cimsi-api:latest" in 870ms (870ms including waiting). Image size: 96530020 bytes.
+core         112s        Normal    Created                   pod/file-storage-api-6c855d5d56-gsqn2        Container created
+core         112s        Normal    Started                   pod/file-storage-api-6c855d5d56-gsqn2        Container started
+core         111s        Warning   Unhealthy                 pod/file-storage-api-6c855d5d56-gsqn2        Readiness probe failed: Get "http://10.42.1.25:8000/health": dial tcp 10.42.1.25:8000: connect: connection refused
+core         44s         Warning   NodeNotReady              pod/file-storage-api-6c855d5d56-gsqn2        Node is not ready
+default      44s         Normal    NodeNotReady              node/tgcimsi26t06-nodo3                      Node tgcimsi26t06-nodo3 status is now: NodeNotReady
+monitoring   44s         Warning   NodeNotReady              pod/monitor-prometheus-node-exporter-89dhj   Node is not ready
+core         24s         Normal    TaintManagerEviction      pod/file-storage-api-6c855d5d56-gsqn2        Marking for deletion Pod core/file-storage-api-6c855d5d56-gsqn2
+core         24s         Normal    Pulling                   pod/file-storage-api-6c855d5d56-fv44s        Pulling image "ghcr.io/jvalenzal/cimsi-api:latest"
+core         24s         Normal    SuccessfulCreate          replicaset/file-storage-api-6c855d5d56       Created pod: file-storage-api-6c855d5d56-fv44s
+core         23s         Normal    Pulled                    pod/file-storage-api-6c855d5d56-fv44s        Successfully pulled image "ghcr.io/jvalenzal/cimsi-api:latest" in 852ms (852ms including waiting). Image size: 96530020 bytes.
+core         23s         Warning   Unhealthy                 pod/file-storage-api-6c855d5d56-fv44s        Readiness probe failed: Get "http://10.42.4.30:8000/health": dial tcp 10.42.4.30:8000: connect: connection refused
+core         23s         Normal    Started                   pod/file-storage-api-6c855d5d56-fv44s        Container started
+core         23s         Normal    Created                   pod/file-storage-api-6c855d5d56-fv44s        Container created
+default      14s         Normal    CertificateExpirationOK   node/tgcimsi26t06-nodo3                      Node and Certificate Authority certificates managed by k3s are OK
+default      13s         Normal    NodeAllocatableEnforced   node/tgcimsi26t06-nodo3                      Updated Node Allocatable limit across pods
+default      13s         Normal    Starting                  node/tgcimsi26t06-nodo3                      Starting kubelet.
+default      13s         Normal    NodeReady                 node/tgcimsi26t06-nodo3                      Node tgcimsi26t06-nodo3 status is now: NodeReady
+default      12s         Normal    NodeHasSufficientMemory   node/tgcimsi26t06-nodo3                      Node tgcimsi26t06-nodo3 status is now: NodeHasSufficientMemory
+default      12s         Normal    NodeHasNoDiskPressure     node/tgcimsi26t06-nodo3                      Node tgcimsi26t06-nodo3 status is now: NodeHasNoDiskPressure
+default      12s         Normal    NodeHasSufficientPID      node/tgcimsi26t06-nodo3                      Node tgcimsi26t06-nodo3 status is now: NodeHasSufficientPID
+core         12s         Normal    Killing                   pod/file-storage-api-6c855d5d56-gsqn2        Stopping container api
+core         11s         Warning   FailedMount               pod/file-storage-api-6c855d5d56-gsqn2        MountVolume.SetUp failed for volume "kube-api-access-dvx6d" : object "core"/"kube-root-ca.crt" not registered

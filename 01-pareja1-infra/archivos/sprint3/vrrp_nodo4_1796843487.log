@@ -1,0 +1,6 @@
+Dec 09 19:11:41 TGCIMSI26T06-nodo4 Keepalived_vrrp[1358979]: (VI_1) received lower priority (101) advert from 192.168.120.141 - discarding
+Dec 09 19:11:42 TGCIMSI26T06-nodo4 Keepalived_vrrp[1358979]: (VI_1) received lower priority (101) advert from 192.168.120.141 - discarding
+Dec 09 19:11:43 TGCIMSI26T06-nodo4 Keepalived_vrrp[1358979]: (VI_1) received lower priority (101) advert from 192.168.120.141 - discarding
+Dec 09 19:11:43 TGCIMSI26T06-nodo4 Keepalived_vrrp[1358979]: (VI_1) Entering MASTER STATE
+Dec 09 19:11:59 TGCIMSI26T06-nodo4 Keepalived_vrrp[1358979]: (VI_1) Master received advert from 192.168.120.141 with higher priority 103, ours 102
+Dec 09 19:11:59 TGCIMSI26T06-nodo4 Keepalived_vrrp[1358979]: (VI_1) Entering BACKUP STATE

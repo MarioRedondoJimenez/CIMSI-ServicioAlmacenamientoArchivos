@@ -1,0 +1,12 @@
+Dec 09 19:11:40 TGCIMSI26T06-nodo1 Keepalived_vrrp[1188215]: Script `chk_haproxy` now returning 1
+Dec 09 19:11:40 TGCIMSI26T06-nodo1 Keepalived_vrrp[1188215]: VRRP_Script(chk_haproxy) failed (exited with status 1)
+Dec 09 19:11:40 TGCIMSI26T06-nodo1 Keepalived_vrrp[1188215]: (VI_1) Changing effective priority from 103 to 101
+Dec 09 19:11:43 TGCIMSI26T06-nodo1 Keepalived_vrrp[1188215]: (VI_1) Master received advert from 192.168.120.153 with higher priority 102, ours 101
+Dec 09 19:11:43 TGCIMSI26T06-nodo1 Keepalived_vrrp[1188215]: (VI_1) Entering BACKUP STATE
+Dec 09 19:11:56 TGCIMSI26T06-nodo1 Keepalived_vrrp[1188215]: Script `chk_haproxy` now returning 0
+Dec 09 19:11:56 TGCIMSI26T06-nodo1 Keepalived_vrrp[1188215]: VRRP_Script(chk_haproxy) succeeded
+Dec 09 19:11:56 TGCIMSI26T06-nodo1 Keepalived_vrrp[1188215]: (VI_1) Changing effective priority from 101 to 103
+Dec 09 19:11:56 TGCIMSI26T06-nodo1 Keepalived_vrrp[1188215]: (VI_1) received lower priority (102) advert from 192.168.120.153 - discarding
+Dec 09 19:11:57 TGCIMSI26T06-nodo1 Keepalived_vrrp[1188215]: (VI_1) received lower priority (102) advert from 192.168.120.153 - discarding
+Dec 09 19:11:58 TGCIMSI26T06-nodo1 Keepalived_vrrp[1188215]: (VI_1) received lower priority (102) advert from 192.168.120.153 - discarding
+Dec 09 19:11:59 TGCIMSI26T06-nodo1 Keepalived_vrrp[1188215]: (VI_1) Entering MASTER STATE
