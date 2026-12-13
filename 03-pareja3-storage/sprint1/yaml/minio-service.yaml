@@ -1,18 +1,18 @@
 apiVersion: v1
-kind: Service                     # Tipo: servicio (nombre e IP fijos para llegar a MinIO)
+kind: Service
 metadata:
-  name: minio-svc                 # Nombre acordado en CONTRATO.md
-  namespace: storage              # Namespace de la pareja 3
+  name: minio-svc
+  namespace: storage
 spec:
-  type: ClusterIP                 # Solo accesible desde dentro del clúster
+  type: ClusterI
   selector:
-    app: minio                    # Envía el tráfico a los pods con la etiqueta app=minio
+    app: minio
   ports:
     - name: api
-      port: 9000                  # Puerto por el que se llama al Service (API S3)
-      targetPort: 9000            # Puerto del contenedor de MinIO
+      port: 9000
+      targetPort: 9000
       protocol: TCP
     - name: console
-      port: 9001                  # Consola web de MinIO
+      port: 9001
       targetPort: 9001
       protocol: TCP
