@@ -1,18 +1,4 @@
 #!/usr/bin/env python3
-# =====================================================================
-# generar_datos_prueba.py — Datos INVENTADOS para probar usl_ajuste.py
-# (Pareja 4, Sprint 3)
-#
-# Crea JSON con el mismo formato que usl.js a partir de parámetros USL
-# conocidos, con un 3 % de ruido. Si el ajuste funciona, debe devolver
-# valores de σ y κ cercanos a los de la tabla PARAMETROS.
-#
-# Uso:
-#   python3 generar_datos_prueba.py                  # crea results/usl-prueba/
-#   python3 usl_ajuste.py --dir results/usl-prueba
-#
-# No mezclar con results/usl/: ahí van solo los datos reales.
-# =====================================================================
 
 import json
 import random
@@ -23,7 +9,6 @@ ESCALONES = [1, 2, 4, 8, 16, 32, 48, 64, 96, 128]
 DURACION_S = 60
 RUIDO = 0.03  # 3 %
 
-# (modo, réplicas): (λ, σ, κ) — valores inventados
 PARAMETROS = {
     ("lectura", "1"): (60, 0.08, 0.0012),
     ("lectura", "2"): (60, 0.05, 0.0006),
@@ -41,7 +26,7 @@ def main():
         for n in ESCALONES:
             x = lam * n / (1 + sigma * (n - 1) + kappa * n * (n - 1))
             x *= random.gauss(1, RUIDO)
-            lat_media_ms = 1000 * n / x  # ley de Little: R = N / X
+            lat_media_ms = 1000 * n / x
             resultado = {
                 "modo": modo,
                 "replicas": replicas,
@@ -59,7 +44,7 @@ def main():
             nombre.write_text(json.dumps(resultado, indent=2), encoding="utf-8")
 
     print(f"Datos de prueba creados en {CARPETA}")
-    print("Parámetros con los que se han generado (el ajuste debe acercarse a ellos):")
+    print("Parámetros con los que se han generado:")
     for (modo, replicas), (lam, sigma, kappa) in PARAMETROS.items():
         print(f"  {modo:9} r{replicas}: λ = {lam}, σ = {sigma}, κ = {kappa}")
 

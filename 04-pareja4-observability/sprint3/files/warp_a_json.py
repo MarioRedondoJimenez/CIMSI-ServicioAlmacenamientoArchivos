@@ -1,20 +1,4 @@
 #!/usr/bin/env python3
-# =====================================================================
-# warp_a_json.py — Convierte los resultados de warp (Pareja 3) al
-# formato de usl.js para poder ajustarlos con usl_ajuste.py
-# (Pareja 4, Sprint 3)
-#
-# Lee el resultados.txt que genera warp-job.yaml, con bloques como:
-#   === PUT 1KiB concurrencia 4 ===
-#   Report: PUT. Concurrency: 4. Ran: 17s
-#    * Average: 0.21 MiB/s, 213.28 obj/s
-# y crea un JSON por bloque: modo "minio-put-1KiB", "minio-get-1MiB"...
-# con x = objetos por segundo y n = concurrencia.
-#
-# Uso:
-#   python3 warp_a_json.py resultados.txt                 # crea results/usl-minio/
-#   python3 usl_ajuste.py --dir results/usl-minio --salida results/usl-minio/minio-usl.xlsx
-# =====================================================================
 
 import argparse
 import json

@@ -1,23 +1,12 @@
-// =====================================================================
-// usl.js — Un escalón del estudio USL (Pareja 4, Sprint 3)
-// Mide el rendimiento X con N usuarios fijos, SIN pausas, haciendo solo
-// lecturas o solo escrituras de archivos de 1 KB.
-//
-// Uso (desde load-tests/):
-//   k6 run -e BASE_URL=http://192.168.120.160 -e MODO=lectura -e N=8 -e REPLICAS=3 usl.js
-// Normalmente no se lanza a mano: lo lanza usl.sh con todos los escalones.
-// =====================================================================
-
 import http from 'k6/http';
 import { check } from 'k6';
 import { Counter, Trend } from 'k6/metrics';
 
-// ---------- Parámetros ----------
 const BASE_URL = __ENV.BASE_URL;
-const MODO = __ENV.MODO || 'lectura';                  // lectura | escritura
-const N = parseInt(__ENV.N || '1', 10);                 // usuarios a la vez
-const DURACION_S = parseInt(__ENV.DURACION || '60', 10); // segundos por escalón
-const REPLICAS = __ENV.REPLICAS || 'x';                 // solo para el nombre del resultado
+const MODO = __ENV.MODO || 'lectura';
+const N = parseInt(__ENV.N || '1', 10);
+const DURACION_S = parseInt(__ENV.DURACION || '60', 10);
+const REPLICAS = __ENV.REPLICAS || 'x'; 
 
 if (!BASE_URL) {
   throw new Error('Falta BASE_URL. Ejemplo: -e BASE_URL=http://192.168.120.160');
@@ -26,14 +15,12 @@ if (MODO !== 'lectura' && MODO !== 'escritura') {
   throw new Error('MODO debe ser "lectura" o "escritura"');
 }
 
-// Contenido de 1 KB generado en memoria (no hace falta la carpeta data/)
 const CONTENIDO = 'x'.repeat(1024);
 const NUM_ARCHIVOS_LECTURA = 20;
 
-// ---------- Métricas propias ----------
-const ops = new Counter('ops');               // operaciones correctas
-const errores = new Counter('errores');       // operaciones fallidas
-const latencia = new Trend('latencia_op', true); // tiempo de cada operación correcta
+const ops = new Counter('ops');
+const errores = new Counter('errores');
+const latencia = new Trend('latencia_op', true);
 
 export const options = {
   scenarios: {
@@ -49,8 +36,6 @@ export const options = {
   teardownTimeout: '60s',
 };
 
-// ---------- Antes del escalón ----------
-// Comprueba la API y, en modo lectura, sube 20 archivos de 1 KB para leerlos.
 export function setup() {
   const salud = http.get(`${BASE_URL}/health`);
   if (salud.status !== 200) {
@@ -71,7 +56,6 @@ export function setup() {
   return { ids };
 }
 
-// ---------- Lo que hace cada usuario, sin parar ----------
 export default function (datos) {
   let res;
   let ok;
@@ -97,14 +81,12 @@ export default function (datos) {
   }
 }
 
-// ---------- Después del escalón: borra los 20 archivos de lectura ----------
 export function teardown(datos) {
   for (const id of datos.ids) {
     http.del(`${BASE_URL}/files/${id}`);
   }
 }
 
-// ---------- Resultado: una línea en pantalla y un JSON pequeño ----------
 function valor(obj, clave) {
   return obj && obj[clave] !== undefined ? obj[clave] : null;
 }

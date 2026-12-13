@@ -1,12 +1,5 @@
 #!/usr/bin/env bash
-# =====================================================================
-# usl.sh — Lanza todos los escalones del estudio USL seguidos.
-# Uso (desde load-tests/):
-#   bash usl.sh <lectura|escritura> <num_replicas> [BASE_URL]
-# Ejemplo:
-#   bash usl.sh lectura 3
-# Variables opcionales: DURACION (s por escalón, 60), PAUSA (s entre escalones, 15)
-# =====================================================================
+
 set -euo pipefail
 
 MODO="${1:?Indica el modo: lectura o escritura}"
