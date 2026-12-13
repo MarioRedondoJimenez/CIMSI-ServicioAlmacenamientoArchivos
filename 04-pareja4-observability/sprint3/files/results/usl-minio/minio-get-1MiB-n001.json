@@ -1,0 +1,11 @@
+{
+  "modo": "minio-get-1MiB",
+  "replicas": "1",
+  "n": 1,
+  "duracion_s": 17,
+  "ops": 1188,
+  "errores": 0,
+  "x": 69.86,
+  "mib_s": 69.86,
+  "fuente": "warp (Pareja 3)"
+}
