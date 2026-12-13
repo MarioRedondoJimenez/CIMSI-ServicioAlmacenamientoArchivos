@@ -7,7 +7,6 @@ metadata:
     release: monitor
 spec:
   groups:
-    # ------------------------------------------------------------------ Nodos
     - name: nodos
       rules:
         - alert: NodoCPUAlta
@@ -46,10 +45,8 @@ spec:
             summary: "Nodo {{ $labels.node }} no está Ready"
             description: "El nodo {{ $labels.node }} lleva más de 2 min fuera de servicio en k3s."
 
-    # ------------------------------------------------------------------ Discos de datos
     - name: discos
       rules:
-        # Mismo cálculo que df (excluye el 5 % reservado de ext4), igual que el dashboard.
         - alert: DiscoDatosAviso
           expr: |
             100 * (node_filesystem_size_bytes{mountpoint=~"/mnt/data/.*"} - node_filesystem_free_bytes{mountpoint=~"/mnt/data/.*"})
@@ -95,7 +92,6 @@ spec:
             summary: "{{ $labels.mountpoint }} se llenará en menos de 24 h en {{ $labels.nodename }}"
             description: "Al ritmo de escritura de las últimas 6 h, el disco {{ $labels.mountpoint }} de {{ $labels.nodename }} se quedará sin espacio en menos de un día."
 
-    # ------------------------------------------------------------------ Contenedores y pods
     - name: k3s
       rules:
         - alert: ReiniciosContenedor
@@ -123,7 +119,6 @@ spec:
             summary: "Pod {{ $labels.namespace }}/{{ $labels.pod }} en {{ $labels.phase }}"
             description: "El pod {{ $labels.pod }} lleva más de 5 min en estado {{ $labels.phase }}. Revisar con kubectl describe pod."
 
-    # ------------------------------------------------------------------ Servicios
     - name: servicios
       rules:
         - alert: APIReplicasCaidas
