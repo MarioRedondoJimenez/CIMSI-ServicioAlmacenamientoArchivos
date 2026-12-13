@@ -1,10 +1,3 @@
-// =====================================================================
-// limpiar-usl.js — Borra los archivos de prueba del estudio USL
-// (los que se llaman "usl-..."). Lo lanza usl.sh tras las escrituras.
-// Uso manual (desde load-tests/):
-//   k6 run -e BASE_URL=http://192.168.120.160 limpiar-usl.js
-// =====================================================================
-
 import http from 'k6/http';
 
 const BASE_URL = __ENV.BASE_URL;
@@ -21,7 +14,6 @@ export const options = {
 export default function () {
   let total = 0;
   for (let vuelta = 0; vuelta < 1000; vuelta++) {
-    // Pide hasta 500 archivos cuyo nombre contenga "usl-"
     const r = http.get(`${BASE_URL}/files?name=usl-&limit=500`);
     if (r.status !== 200) {
       console.error(`No se pudo listar los archivos (código ${r.status})`);
