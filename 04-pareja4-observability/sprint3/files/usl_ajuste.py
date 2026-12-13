@@ -1,31 +1,4 @@
 #!/usr/bin/env python3
-# =====================================================================
-# usl_ajuste.py — Modelo de escalabilidad USL en Excel
-# (Pareja 4, Sprint 3)
-#
-# Lee los resultados de los escalones que genera usl.sh / usl.js
-# (results/usl/<modo>-r<réplicas>-n<NNN>.json) y crea un libro de Excel
-# con dos hojas:
-#   Datos     una tabla por prueba (modo + réplicas) con C(N), eficiencia,
-#             N/C(N), X = N-1, Y = N/C(N)-1 y el modelo, y los parámetros
-#             USL calculados con la regresión Y = a·X² + b·X:
-#               β (coherencia) = a      α (contención) = b − β
-#               N* = INT(√((1−α)/β))    X máx = C(N*)·X(1)
-#   Gráficos  X(N) medido frente al modelado, la regresión de cada prueba
-#             y la comparación por número de réplicas.
-# Todas las columnas calculadas son fórmulas de Excel.
-#
-# Uso (desde la carpeta donde están usl.sh y usl.js):
-#   python3 usl_ajuste.py
-#   python3 usl_ajuste.py --dir results/usl --salida results/usl/usl-resultados.xlsx
-#   python3 usl_ajuste.py --max-errores 1     # descarta escalones con > 1 % de errores
-#
-# Repeticiones: si se repite un escalón, guardad cada ejecución en una
-# subcarpeta (results/usl/rep1/, results/usl/rep2/...). El script lee
-# todas las subcarpetas y usa la media de X de cada escalón.
-#
-# Requisitos: python3, numpy y openpyxl.
-# =====================================================================
 
 import argparse
 import json
@@ -43,9 +16,6 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 
 CARPETA_SCRIPT = Path(__file__).resolve().parent
 
-# ---------------------------------------------------------------------
-# Paleta y estilos
-# ---------------------------------------------------------------------
 AZUL_CABECERA = "2F5597"
 AZUL_TITULO = "1F4E78"
 AMARILLO = "FFF2CC"
@@ -84,16 +54,13 @@ def fill(color):
 
 
 def etiqueta(modo, replicas):
-    if modo.startswith("minio-"):  # resultados de warp convertidos con warp_a_json.py
+    if modo.startswith("minio-"):
         _, operacion, tamano = modo.split("-", 2)
         return f"MinIO {operacion.upper()} {tamano}"
     r = "réplica" if replicas == "1" else "réplicas"
     return f"{NOMBRE_MODO.get(modo, modo)} · {replicas} {r}"
 
 
-# ---------------------------------------------------------------------
-# Lectura de resultados
-# ---------------------------------------------------------------------
 def leer_resultados(carpeta, max_errores):
     """Devuelve {(modo, réplicas): {N: [X medidos]}} y la lista de avisos."""
     datos = defaultdict(lambda: defaultdict(list))
@@ -121,10 +88,6 @@ def leer_resultados(carpeta, max_errores):
         datos[(modo, replicas)][n].append(x)
     return datos, avisos
 
-
-# ---------------------------------------------------------------------
-# Mismo cálculo que el Excel, para mostrarlo en pantalla
-# ---------------------------------------------------------------------
 def parametros(ns, xs):
     c = xs / xs[0]
     x = ns - 1
@@ -139,10 +102,6 @@ def parametros(ns, xs):
         n_star = c_star = x_max = None
     return a, b, alfa, beta, n_star, x_max
 
-
-# ---------------------------------------------------------------------
-# Hoja Datos
-# ---------------------------------------------------------------------
 def celda(ws, fila, col, valor, formato=None, color=None, negrita=False, alineacion=CENTRO,
           color_texto="000000"):
     c = ws.cell(row=fila, column=col, value=valor)
@@ -171,7 +130,6 @@ def hoja_datos(wb, pruebas):
     ws.page_setup.fitToHeight = 0
     ws.sheet_properties.pageSetUpPr.fitToPage = True
 
-    # Tablas de datos, una detrás de otra
     fila = 2
     for i, p in enumerate(pruebas):
         color = COLORES_BLOQUE[i % 2]
@@ -179,8 +137,7 @@ def hoja_datos(wb, pruebas):
         p["fila_ini"] = fila
         p["fila_fin"] = fila + len(p["ns"]) - 1
         fila = p["fila_fin"] + 1
-
-    # Posición de los bloques de parámetros (debajo de las tablas)
+        
     fila += 2
     for p in pruebas:
         p["fila_param"] = fila
@@ -209,7 +166,6 @@ def hoja_datos(wb, pruebas):
         for r in range(f1 + 1, p["fila_fin"] + 1):
             ws.cell(row=r, column=1).border = BORDE
 
-        # Bloque de parámetros
         fp, ff = p["fila_param"], p["fila_fin"]
         ws.merge_cells(start_row=fp, start_column=1, end_row=fp, end_column=10)
         titulo = (f"PARÁMETROS DE ESCALABILIDAD USL - {etiqueta(p['modo'], p['replicas']).upper()} "
@@ -249,10 +205,6 @@ def hoja_datos(wb, pruebas):
                   alineacion=DERECHA)
     return ws
 
-
-# ---------------------------------------------------------------------
-# Hoja Gráficos
-# ---------------------------------------------------------------------
 def preparar(chart, titulo, eje_x, eje_y):
     chart.title = titulo
     chart.title.tx.rich.p[0].pPr = ParagraphProperties(defRPr=CharacterProperties(sz=1200, b=True))
@@ -340,10 +292,6 @@ def hoja_graficos(wb, ws_datos, pruebas):
         ws.add_chart(ch, f"A{fila}")
         fila += 17
 
-
-# ---------------------------------------------------------------------
-# Programa principal
-# ---------------------------------------------------------------------
 def main():
     parser = argparse.ArgumentParser(description="Modelo USL en Excel a partir de usl.sh")
     parser.add_argument("--dir", type=Path, default=CARPETA_SCRIPT / "results" / "usl",
