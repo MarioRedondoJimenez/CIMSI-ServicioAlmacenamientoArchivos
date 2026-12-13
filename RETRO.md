@@ -18,5 +18,4 @@
   - **Objetivos técnicos:** cuantificar la capacidad y la escalabilidad del servicio con la Ley Universal de Escalabilidad (USL), medir la disponibilidad ante fallos controlados, implantar backups con restauración medida (RPO/RTO) y la réplica de MySQL, y cerrar la memoria final.
  
 ## Sprint 3 (3 dic – 10 dic)
-- **Qué fue bien:** 
-- **Posibles mejoras:** 
+- **Qué fue bien:** Todos los experimentos de disponibilidad y capacidad se realizaron y quedaron documentados con datos medidos. La conmutación de HAProxy/Keepalived se midió con scripts reproducibles y tres repeticiones, y la caída de un nodo trabajador se comparó con el `tolerationSeconds` por defecto y con uno reducido; los resultados se reflejaron en el panel de disponibilidad de Grafana. Se implantaron los backups automáticos de MySQL y MinIO, con prueba de recuperación ante desastre y réplica de MySQL con su *failover* manual documentado. La API quedó preparada para escalar con HPA y para recuperar la conexión tras un *failover* de MySQL, y se completó el informe de capacidad con el modelo USL. Prometheus mantiene sus datos tras los reinicios y la cuota de 25 GiB para backups en el Nodo 5 quedó automatizada con Ansible. Además, las ventanas de experimentos coordinadas entre parejas evitaron que las pruebas de carga y las de fallos se solaparan.
